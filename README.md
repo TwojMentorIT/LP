@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 (linki "Wszyscy mentorzy" i "Dopasuj mentora" w hero)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** w aplikacji nad wyszukiwarką są dwa linki: "Wszyscy mentorzy" i "Dopasuj mentora" (krótka ankieta, która dobiera mentorów). Na LP ich brakowało.
+  - **WHAT:** w `index.html` między podtytułem hero a wyszukiwarką dodano `.hero-links`: "Wszyscy mentorzy" ze strzałką (`https://app.twojmentor.it/mentors/search`) i "Dopasuj mentora" z ikoną osoby z lupą (`https://app.twojmentor.it/mentors?dopasuj=1`, adres, pod którym aplikacja od razu otwiera ankietę; dodaje go PR it-mentor #535, a do jego wdrożenia link otwiera po prostu katalog mentorów). Wygląd jak w aplikacji: fioletowy tekst, 16 px i ikony 24 px, poniżej 768 px 14 px i ikony 16 px; ścieżki ikon skopiowane z aplikacji (`ArrowRight` z lucide, `src/components/ui/icons/userSearch.tsx`). Style w `assets/css/style.css` (`.hero-links`, `.hero-link`). Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie 1280 px i telefonie 375 px.
+
 - **2026-12-02 (brakujące ikony technologii)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** 63 technologie, które w aplikacji mają ikonę (m.in. CSS, PostgreSQL, Jenkins, Jest, Blender), na LP wyświetlały się bez niej: w pigułkach kart mentorów i w wyszukiwarce w hero.
