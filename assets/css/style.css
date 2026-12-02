@@ -257,14 +257,19 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .mentors .mc-bio{height:63px;font-size:14px;line-height:21px;font-weight:400;color:var(--mc-paragraph);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* MentorStats in the app, without "Stawka". */
 /* MentorFeatures in the app (stacked): one line each, pinned to the card's foot. */
-.mc-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.mc-foot{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.mc-features{list-style:none;display:flex;flex-direction:column;gap:8px}
 .mc-feature{display:flex;align-items:center;font-size:14px;line-height:21px;color:var(--mc-heading)}
 .mc-feature-free{font-weight:500;color:var(--mc-success)}
 .mc-feature-icon{width:25px;height:24px;margin-right:8px;flex-shrink:0}
+.mc-next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}
+.mc-next-label{display:flex;align-items:center;font-size:14px;line-height:21px;color:var(--mc-heading)}
+.mc-next-value{margin:0;font-size:14px;line-height:21px;font-weight:600;color:var(--mc-heading)}
 @media (min-width:768px){
   .mc-card{padding:24px}
   .mc-title{font-size:32px;line-height:48px}
   .mentors .mc-spec,.mentors .mc-bio,.mc-feature{font-size:16px;line-height:24px}
+  .mc-next-value{font-size:16px;line-height:24px}
   .mentors .mc-bio{height:72px}
 }
 @media (min-width:1024px){
