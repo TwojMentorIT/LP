@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 (plakietka "Top mentor" w jednej linii)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** na wąskiej karcie mentora plakietka "Top mentor" i specjalizacja łamały się na dwie linie.
+  - **WHAT:** w `assets/css/style.css` kolumna z imieniem (`.mc-info`) nie rezerwuje już 56 px po prawej: w aplikacji to miejsce na przycisk "Polub", którego landing nie ma. Plakietka (`.mc-badge`) ma `white-space:nowrap`, więc nigdy nie łamie się w środku. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na telefonie 375 px: plakietka i specjalizacja w jednej linii, bez poziomego przewijania.
+
 - **2026-12-02 (karta mentora bez paska "Poziom / Uczniowie")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** decyzja właściciela: na landingu karta mentora nie pokazuje szarego paska z poziomem i liczbą uczniów, który w aplikacji stoi pod opisem.
