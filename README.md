@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 (karta mentora bez paska "Poziom / Uczniowie")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** decyzja właściciela: na landingu karta mentora nie pokazuje szarego paska z poziomem i liczbą uczniów, który w aplikacji stoi pod opisem.
+  - **WHAT:** w `assets/js/main.js` usunięto `statsStrip` i jego wywołanie w `renderMentorCard`; pola `experienceLabel` i `studentsCount` z API są teraz ignorowane. W `assets/css/style.css` usunięto style `.mc-stats`, `.mc-stat*` i nieużywaną już zmienną `--mc-neutral-10`. Pod opisem jest od razu lista cech. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie i telefonie.
+
 - **2026-12-02 (linki "Wszyscy mentorzy" i "Dopasuj mentora" w hero)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** w aplikacji nad wyszukiwarką są dwa linki: "Wszyscy mentorzy" i "Dopasuj mentora" (krótka ankieta, która dobiera mentorów). Na LP ich brakowało.

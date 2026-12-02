@@ -203,26 +203,6 @@
     return initial ? first.trim() + " " + initial + "." : first.trim();
   };
 
-  // MentorStats in the app, without "Stawka": the landing shows no prices (README, section 9).
-  const statsStrip = (m) => {
-    const tiles = [];
-    if (typeof m.experienceLabel === "string" && m.experienceLabel) tiles.push(["Poziom", m.experienceLabel]);
-    if (typeof m.studentsCount === "number" && m.studentsCount > 0) tiles.push(["Uczniowie", String(m.studentsCount)]);
-    if (!tiles.length) return null;
-    const strip = el("dl", "mc-stats");
-    tiles.forEach(([label, value], i) => {
-      if (i > 0) {
-        const sep = el("div", "mc-stat-sep");
-        sep.setAttribute("aria-hidden", "true");
-        strip.appendChild(sep);
-      }
-      const tile = el("div", "mc-stat");
-      tile.append(el("dt", "mc-stat-label", label), el("dd", "mc-stat-value", value));
-      strip.appendChild(tile);
-    });
-    return strip;
-  };
-
   // MentorFeatures in the app (stacked): the same order, copy and hints on hover.
   const FEATURE_LINES = [
     ["firstSessionFree", "free", "Pierwsza sesja darmowa", null],
@@ -307,9 +287,8 @@
       content.appendChild(list);
     }
     content.appendChild(el("p", "mc-bio", m.bio || ""));
-    const stats = statsStrip(m);
-    if (stats) content.appendChild(stats);
-    // Only the feature list sits at the foot, so a stretched card's spare space falls between it and the strip.
+    // The app's "Poziom / Uczniowie" strip is left out (owner, 2026-12-02). The feature list sits at the foot,
+    // so a stretched card's spare space falls between it and the bio.
     const features = featureList(m);
     if (features) content.appendChild(features);
     card.appendChild(content);
