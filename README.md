@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 (brakujące ikony technologii)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** 63 technologie, które w aplikacji mają ikonę (m.in. CSS, PostgreSQL, Jenkins, Jest, Blender), na LP wyświetlały się bez niej: w pigułkach kart mentorów i w wyszukiwarce w hero.
+  - **WHAT:** w `assets/img/tech/` dodano 63 pliki SVG (razem ok. 96 KB, same wektory, bez osadzonych bitmap) wyrenderowane wprost z komponentów ikon aplikacji (`src/components/ui/icons/`), bez zmiany kształtu. 14 z nich w aplikacji przyjmuje kolor tekstu (`currentColor`); w pliku `<img>` nie ma koloru tekstu, więc dostały stały kolor `#101317` (kolor nagłówków aplikacji). W `SEARCH_CATALOG` (`assets/js/main.js`) te technologie mają teraz flagę ikony: wszystkie 121 technologii z ikoną w aplikacji ma ją też na LP. `licencje.html`: strona mówi, że ikony są także na twojmentor.it jako pliki SVG, plik Jenkinsa (CC BY-SA 3.0) jest udostępniany na tej samej licencji także w kodzie strony, logo Apache Kafka ma tu stały ciemny kolor; data aktualizacji i `lastmod` w `sitemap.xml` na 2026-12-02. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny pigułek i wyszukiwarki, brak odpowiedzi 404 dla ikon.
+
 - **2026-12-02 (karuzela kategorii i karta mentora jak w aplikacji)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** w aplikacji pasek pod wyszukiwarką pokazuje teraz 16 kategorii z ikonami zamiast pojedynczych technologii, a karta mentora ma pasek "Poziom / Uczniowie" i listę cech ("Pierwsza sesja darmowa", "Program lojalnościowy", "Prowadzi sesje grupowe", "Prowadzi kanał", "Zadaje prace domowe", "Stały kontakt"). LP pokazywał starą wersję obu.
