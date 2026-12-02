@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 ("Najbliższy termin" na karcie mentora)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** karta mentora w aplikacji pokazuje pod listą cech najbliższy wolny termin; na LP go brakowało.
+  - **WHAT:** w `assets/js/main.js` karta dostaje wiersz "Najbliższy termin" z ikoną kalendarza (ścieżki skopiowane z `src/components/ui/icons/calendar.tsx` aplikacji) i dniem pogrubionym w formacie aplikacji, np. "Piątek, 04.12". Dzień przychodzi z API jako `nextAvailableDay` (`YYYY-MM-DD`, bez godziny; dodaje go PR it-mentor #538). Bez wolnego terminu albo do wdrożenia tamtej zmiany wiersza nie ma. Lista cech i termin siedzą razem w `.mc-foot` na dole karty. Style w `assets/css/style.css` (`.mc-foot`, `.mc-next*`). Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny z danymi testowymi (z terminem i bez) na desktopie 1280 px i telefonie 375 px, bez poziomego przewijania.
+
 - **2026-12-02 (bez linków "Wszyscy mentorzy" i "Dopasuj mentora" w hero)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** decyzja właściciela: hero landingu nie pokazuje już tych dwóch linków do aplikacji.

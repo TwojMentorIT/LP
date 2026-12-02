@@ -136,6 +136,19 @@
       "M8.37891 12.0001L10.7889 14.4201L15.6189 9.58008",
       "M10.7489 2.45031C11.4389 1.86031 12.5689 1.86031 13.2689 2.45031L14.8489 3.81031C15.1489 4.07031 15.7089 4.28031 16.1089 4.28031H17.8089C18.8689 4.28031 19.7389 5.15031 19.7389 6.21031V7.91031C19.7389 8.30031 19.9489 8.87031 20.2089 9.17031L21.5689 10.7503C22.1589 11.4403 22.1589 12.5703 21.5689 13.2703L20.2089 14.8503C19.9489 15.1503 19.7389 15.7103 19.7389 16.1103V17.8103C19.7389 18.8703 18.8689 19.7403 17.8089 19.7403H16.1089C15.7189 19.7403 15.1489 19.9503 14.8489 20.2103L13.2689 21.5703C12.5789 22.1603 11.4489 22.1603 10.7489 21.5703L9.16891 20.2103C8.86891 19.9503 8.30891 19.7403 7.90891 19.7403H6.17891C5.11891 19.7403 4.24891 18.8703 4.24891 17.8103V16.1003C4.24891 15.7103 4.03891 15.1503 3.78891 14.8503L2.43891 13.2603C1.85891 12.5703 1.85891 11.4503 2.43891 10.7603L3.78891 9.17031C4.03891 8.87031 4.24891 8.31031 4.24891 7.92031V6.20031C4.24891 5.14031 5.11891 4.27031 6.17891 4.27031H7.90891C8.29891 4.27031 8.86891 4.06031 9.16891 3.80031L10.7489 2.45031Z",
     ]],
+    // IconCalendar: "Najbliższy termin".
+    calendar: ["0 0 24 24", 1.5, [
+      "M8 2V5",
+      "M16 2V5",
+      "M3.5 9.08984H20.5",
+      "M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z",
+      "M15.6947 13.6992H15.7037",
+      "M15.6947 16.6992H15.7037",
+      "M11.9955 13.6992H12.0045",
+      "M11.9955 16.6992H12.0045",
+      "M8.29431 13.6992H8.30329",
+      "M8.29431 16.6992H8.30329",
+    ]],
   };
 
   const lineIcon = (key, className) => {
@@ -226,6 +239,26 @@
     return list;
   };
 
+  // formatNextAvailableDay() in the app ("Środa, 03.12"), from the Warsaw day the feed sends as YYYY-MM-DD.
+  const DAY_NAMES = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+  const nextDayLabel = (day) => {
+    const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof day === "string" ? day : "");
+    if (!parts) return null;
+    const name = DAY_NAMES[new Date(Date.UTC(+parts[1], +parts[2] - 1, +parts[3])).getUTCDay()];
+    return name.charAt(0).toUpperCase() + name.slice(1) + ", " + parts[3] + "." + parts[2];
+  };
+
+  // NextAvailableSlot in the app: the label with the calendar icon, the day in bold.
+  const nextSlot = (m) => {
+    const label = nextDayLabel(m.nextAvailableDay);
+    if (!label) return null;
+    const slot = el("dl", "mc-next");
+    const term = el("dt", "mc-next-label");
+    term.append(lineIcon("calendar", "mc-feature-icon"), el("span", null, "Najbliższy termin"));
+    slot.append(term, el("dd", "mc-next-value", label));
+    return slot;
+  };
+
   const renderMentorCard = (m) => {
     const fullName = shortName(m.firstName || "", m.lastName || "");
     const profileUrl = safeUrl(m.profileUrl, APP_ORIGIN);
@@ -287,10 +320,14 @@
       content.appendChild(list);
     }
     content.appendChild(el("p", "mc-bio", m.bio || ""));
-    // The app's "Poziom / Uczniowie" strip is left out (owner, 2026-12-02). The feature list sits at the foot,
-    // so a stretched card's spare space falls between it and the bio.
-    const features = featureList(m);
-    if (features) content.appendChild(features);
+    // The app's "Poziom / Uczniowie" strip is left out (owner, 2026-12-02). The feature list and the next free day
+    // sit at the foot, so a stretched card's spare space falls between them and the bio.
+    const foot = [featureList(m), nextSlot(m)].filter(Boolean);
+    if (foot.length) {
+      const footer = el("div", "mc-foot");
+      footer.append(...foot);
+      content.appendChild(footer);
+    }
     card.appendChild(content);
 
     link.appendChild(card);
