@@ -216,7 +216,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
   --mc-heading:#101317;--mc-paragraph:#52575f;--mc-border:#d0d4db;--mc-neutral-20:#eff1f3;
   --mc-primary:#7337ff;--mc-primary-light:#f1ebff;
   --mc-success:#007e3a;--mc-success-light:#e6f2eb;--mc-success-dark:#005f2c;
-  --mc-warning-light:#fbf6e6;--mc-warning-dark:#a37f00;--mc-neutral-10:#f6f8f9;
+  --mc-warning-light:#fbf6e6;--mc-warning-dark:#a37f00;
 }
 .mentors .mc-head,.mentors .mc-viewport{font-family:"Poppins",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
 .mc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
@@ -262,11 +262,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 /* Always three lines tall, so the strips of neighbouring cards line up. */
 .mentors .mc-bio{height:63px;font-size:14px;line-height:21px;font-weight:400;color:var(--mc-paragraph);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* MentorStats in the app, without "Stawka". */
-.mc-stats{display:flex;align-items:center;margin:0;padding:16px;border-radius:12px;background:var(--mc-neutral-10)}
-.mc-stat{display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
-.mc-stat-label{font-size:12px;line-height:18px;color:var(--mc-heading)}
-.mc-stat-value{margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--mc-heading)}
-.mc-stat-sep{flex-shrink:0;width:1px;height:40px;margin:0 12px;background:var(--mc-border)}
 /* MentorFeatures in the app (stacked): one line each, pinned to the card's foot. */
 .mc-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .mc-feature{display:flex;align-items:center;font-size:14px;line-height:21px;color:var(--mc-heading)}
@@ -277,10 +272,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
   .mc-title{font-size:32px;line-height:48px}
   .mentors .mc-spec,.mentors .mc-bio,.mc-feature{font-size:16px;line-height:24px}
   .mentors .mc-bio{height:72px}
-  .mc-stats{padding:16px 24px}
-  .mc-stat-label{font-size:14px;line-height:21px}
-  .mc-stat-value{font-size:20px;line-height:30px}
-  .mc-stat-sep{margin:0 16px}
 }
 @media (min-width:1024px){
   .mc-slide{flex-basis:calc((100% - 2rem - 24px)/2)}
