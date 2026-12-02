@@ -41,7 +41,7 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   CNAME                         domena własna (twojmentor.it), NIE usuwaj
   .nojekyll                     wyłącza Jekyll na GitHub Pages, NIE usuwaj
   assets/css/style.css          wspólne style
-  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), modal zapisu, akordeon FAQ
+  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji, karta jak w aplikacji, bez stawki), karuzela kategorii z ikonami (kopia `techCategories` z aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), modal zapisu, akordeon FAQ
   assets/img/                   grafiki (webp/png/svg), og-znajdz-mentora.jpg (podgląd linków), og-image.jpg (stara grafika OG, nieużywana)
   assets/img/tech/              ikony technologii skopiowane z aplikacji (pigułki w kartach mentorów)
   scripts/serve.js              lokalny podgląd emulujący routing GitHub Pages
@@ -144,6 +144,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
   - **WHAT:** co dokładnie zmieniono (pliki, zachowanie, skutki, sposób weryfikacji).
 
 Wpisy:
+
+- **2026-12-02 (karuzela kategorii i karta mentora jak w aplikacji)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** w aplikacji pasek pod wyszukiwarką pokazuje teraz 16 kategorii z ikonami zamiast pojedynczych technologii, a karta mentora ma pasek "Poziom / Uczniowie" i listę cech ("Pierwsza sesja darmowa", "Program lojalnościowy", "Prowadzi sesje grupowe", "Prowadzi kanał", "Zadaje prace domowe", "Stały kontakt"). LP pokazywał starą wersję obu.
+  - **WHAT:** w `assets/js/main.js` pasek pod hero renderuje 16 kafelków kategorii w kolejności `techCategories` aplikacji, z ich konturowymi ikonami (ścieżki SVG skopiowane z `src/components/ui/icons/categories.tsx`), każdy prowadzi do `https://app.twojmentor.it/mentors/search?category=<klucz>`; pasek jest wyśrodkowany, gdy się mieści, a strzałka i wygaszenie na danym brzegu pojawiają się tylko, gdy da się przewinąć w tę stronę. Karta mentora: imię z inicjałem nazwiska, jedna specjalizacja, ocena z jednym miejscem po przecinku, plakietka "Top mentor" z ikoną, ramka i etykieta "Promowany", opis zawsze na 3 linie, pasek "Poziom / Uczniowie" (celowo bez "Stawka", sekcja 9, punkt 2), lista cech w osobnych wierszach z ikonami i podpowiedzią po najechaniu. Nowe pola przychodzą z API aplikacji (PR it-mentor #533); dopóki tamta zmiana nie jest wdrożona, karta pokazuje to, co API wysyła dziś, bez paska i bez nowych wierszy. `SEARCH_CATALOG` (wyszukiwarka) zaktualizowany do obecnej listy aplikacji: 197 technologii w 16 grupach. Pigułka technologii prosi o ikonę tylko wtedy, gdy plik jest w `assets/img/tech/` (wcześniej np. `nextjs.svg` dawał 404). Style w `assets/css/style.css` (`.tech-strip*`, `.mc-stats`, `.mc-features`, `.mc-promoted`); usunięto nieużywane `.mc-footer`, `.mc-free`, `.mc-gift`, `.tech-strip-initial`. W `sitemap.xml` zaktualizowano `lastmod` strony głównej. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny z danymi testowymi (nowy i dzisiejszy format API) na desktopie 1280 px i telefonie 375 px, bez poziomego przewijania; ścieżki wszystkich ikon porównane znak po znaku z aplikacją.
 
 - **2026-11-13 (podstrona /licencje: znaki towarowe i licencje ikon)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
