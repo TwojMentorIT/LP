@@ -86,10 +86,16 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .hero-sub{margin:20px 0 28px;font-size:18px;color:var(--slate);max-width:30ch}
 
 /* Hero search: the look of the app's SearchAutoComplete, hence its Poppins font and its own colors */
-.hero-search,.search-modal{--s-primary:#7337ff;--s-primary-hover:#6832e6;--s-primary-light:#f1ebff;--s-heading:#101317;--s-paragraph:#52575f;--s-border:#d0d4db;--s-muted:#808893;--s-disabled:#a4aab2;--s-bg:#f6f8f9;font-family:"Poppins",var(--font)}
+.hero-links,.hero-search,.search-modal{--s-primary:#7337ff;--s-primary-hover:#6832e6;--s-primary-light:#f1ebff;--s-heading:#101317;--s-paragraph:#52575f;--s-border:#d0d4db;--s-muted:#808893;--s-disabled:#a4aab2;--s-bg:#f6f8f9;font-family:"Poppins",var(--font)}
 .hero-search{display:flex;align-items:center;gap:8px;width:100%;min-height:68px;padding:8px 24px;background:#fff;border:1px solid var(--s-border);border-radius:12px;box-shadow:0 2px 10px 0 #e4f3f8;font-size:14px;color:var(--s-muted);cursor:pointer;transition:background .2s,border-color .2s}
 .hero-search svg{flex:none;color:var(--s-paragraph)}
 .hero-search:hover{border-color:var(--s-primary);background:var(--s-primary-light)}
+/* "Wszyscy mentorzy" and "Dopasuj mentora": the app's primary text links (14px below md, 16px with 24px icons from md) */
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:-8px 0 20px}
+.hero-link{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--s-primary);text-decoration:none;transition:color .2s}
+.hero-link svg{flex:none;width:24px;height:24px}
+.hero-link:hover{color:var(--s-primary-hover)}
+@media (max-width:767px){.hero-link{font-size:14px}.hero-link svg{width:16px;height:16px}}
 .search-modal{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 32px));max-height:85vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--s-heading);box-shadow:var(--shadow-lg);overflow:hidden}
 .search-modal[open]{display:flex;flex-direction:column}
 .search-modal::backdrop{background:rgba(23,19,38,.6);backdrop-filter:blur(4px)}
@@ -127,37 +133,43 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .hero-photo-wrap{position:relative;width:100%;max-width:560px}
 .hero-photo{width:100%;border-radius:22px;}
 
-/* ===== Tech strip ===== */
-/* Mirrors the app's TechStack (src/components/app/search/tech-stack/). */
-.tech-strip-wrap{position:relative;width:100%;--strip-fade:32px;--strip-btn-inset:32px}
+/* ===== Category strip ===== */
+/* Mirrors the app's TechStack (src/components/app/search/tech-stack/): one tile per category, centred when it fits. */
+.tech-strip-wrap{position:relative;width:100%;--strip-fade:32px;--strip-btn-inset:32px;--fade-left:#000;--fade-right:#000}
 .tech-strip-wrap[hidden]{display:none}
+/* The fade on a side shows only while the strip can scroll that way (useScrollEdges in the app). */
+.tech-strip-wrap.can-left{--fade-left:transparent}
+.tech-strip-wrap.can-right{--fade-right:transparent}
 .tech-strip-viewport{
   overflow-x:auto;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--strip-fade),#000 calc(100% - var(--strip-fade)),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 var(--strip-fade),#000 calc(100% - var(--strip-fade)),transparent);
+  -webkit-mask-image:linear-gradient(90deg,var(--fade-left),#000 var(--strip-fade),#000 calc(100% - var(--strip-fade)),var(--fade-right));
+  mask-image:linear-gradient(90deg,var(--fade-left),#000 var(--strip-fade),#000 calc(100% - var(--strip-fade)),var(--fade-right));
 }
 .tech-strip-viewport::-webkit-scrollbar{display:none}
-.tech-strip{display:flex;gap:8px;padding:16px 16px 0;width:max-content;list-style:none;margin:0}
+.tech-strip{display:flex;gap:8px;padding:16px;margin:0 auto;width:max-content;list-style:none}
 .tech-strip-item{flex:none;width:80px}
-.tech-strip-link{display:flex;flex-direction:column;gap:8px;color:#101317;text-decoration:none}
+.tech-strip-link{display:flex;flex-direction:column;align-items:center;gap:8px;color:#101317;text-decoration:none}
 .tech-strip-tile{
-  display:flex;align-items:center;justify-content:center;width:80px;height:80px;
-  background:#fff;border:1px solid #d0d4db;border-radius:12px;box-shadow:var(--shadow-sm);transition:border-color .2s;
+  display:flex;align-items:center;justify-content:center;width:80px;height:80px;color:#101317;
+  background:#fff;border:1px solid #d0d4db;border-radius:12px;box-shadow:0 2px 10px 0 #e4f3f8;
 }
-.tech-strip-link:hover .tech-strip-tile{border-color:#7337ff}
-.tech-strip-tile img{width:32px;height:32px}
-.tech-strip-initial{font-size:24px;font-weight:600;color:#7337ff}
-.tech-strip-name{font-size:12px;line-height:16px;font-weight:500;text-align:center}
+.tech-strip-icon{width:32px;height:32px}
+.tech-strip-name{
+  width:100%;font-size:12px;line-height:18px;font-weight:500;text-align:center;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
+}
 .tech-strip-btn{
   position:absolute;top:56px;z-index:1;display:none;align-items:center;justify-content:center;width:32px;height:40px;
   transform:translateY(-50%);background:#7337ff;color:#fff;border-radius:4px;transition:background .2s;
 }
 .tech-strip-btn:hover{background:#5f25e6}
+.tech-strip-btn[hidden]{display:none !important}
 .tech-strip-prev{left:var(--strip-btn-inset)}
 .tech-strip-next{right:var(--strip-btn-inset)}
 /* Touch devices swipe the strip, so the arrows would only cover it on mobile. */
-@media (min-width:768px){.tech-strip{padding-bottom:16px}.tech-strip-btn{display:flex}}
-@media (min-width:1280px){.tech-strip-wrap{--strip-fade:64px}}
+@media (min-width:768px){.tech-strip-btn{display:flex}}
+@media (min-width:1024px){.tech-strip-wrap{--strip-btn-inset:64px}}
+@media (min-width:1280px){.tech-strip-wrap{--strip-fade:64px;--strip-btn-inset:32px}}
 @media (min-width:1536px){.tech-strip-wrap{--strip-fade:128px;--strip-btn-inset:calc((100% - 1400px)/2 + 32px)}}
 .tech-chip{
   flex:none;font-size:13px;font-weight:600;color:var(--slate);
@@ -204,6 +216,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
   --mc-heading:#101317;--mc-paragraph:#52575f;--mc-border:#d0d4db;--mc-neutral-20:#eff1f3;
   --mc-primary:#7337ff;--mc-primary-light:#f1ebff;
   --mc-success:#007e3a;--mc-success-light:#e6f2eb;--mc-success-dark:#005f2c;
+  --mc-warning-light:#fbf6e6;--mc-warning-dark:#a37f00;--mc-neutral-10:#f6f8f9;
 }
 .mentors .mc-head,.mentors .mc-viewport{font-family:"Poppins",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
 .mc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
@@ -220,6 +233,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 
 .mc-link{display:block;height:100%;color:inherit;text-decoration:none}
 .mc-card{position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border:1px solid var(--mc-border);border-radius:12px;background:#fff;color:var(--mc-heading);box-shadow:0 2px 10px 0 #e4f3f8;transition:all .2s}
+.mc-card-promoted{border:2px solid #d4a574}
+.mc-promoted{position:absolute;top:-16px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font-size:14px;line-height:21px;font-weight:500;white-space:nowrap;background:var(--mc-warning-light);color:var(--mc-warning-dark)}
 .mc-card:hover{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
 .mc-header{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
 .mc-row{display:flex;align-items:center;gap:24px;min-width:0}
@@ -229,26 +244,43 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .mc-info{display:flex;flex:1;flex-direction:column;justify-content:space-between;min-width:0;padding-right:56px}
 .mc-names{min-width:0}
 .mc-name{min-width:0;font-size:20px;line-height:30px;font-weight:600;letter-spacing:normal;color:var(--mc-heading);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mentors .mc-spec{font-size:14px;line-height:21px;color:var(--mc-heading);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.mc-meta{display:flex;align-items:center;gap:8px;margin-top:8px}
+/* One specialization, wrapping, as on the app's card. */
+.mentors .mc-spec{font-size:14px;line-height:21px;color:var(--mc-heading);overflow-wrap:anywhere}
+.mc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.mc-meta:empty{display:none}
 .mc-rate{display:flex;align-items:center;gap:4px;font-size:16px;line-height:24px;color:var(--mc-heading)}
 .mc-rate-value{font-size:16px;line-height:24px;font-weight:500}
 .mc-star{width:12px;height:12px;fill:var(--mc-heading);stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mc-badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font-size:14px;line-height:21px;font-weight:500;background:var(--mc-success-light);color:var(--mc-success-dark)}
+.mc-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:4px;font-size:14px;line-height:21px;font-weight:500;background:var(--mc-success-light);color:var(--mc-success-dark)}
 
 .mc-content{position:relative;display:flex;flex-direction:column;gap:16px;height:100%}
 .mc-pills{list-style:none;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-height:36px;overflow:hidden}
 .mc-pill{display:inline-flex;flex-shrink:0;align-items:center;gap:4px;padding:8px;border-radius:10px;background:var(--mc-primary-light);color:var(--mc-primary);font-size:14px;line-height:21px;font-weight:500;white-space:nowrap}
 .mc-pill[hidden]{display:none}
 .mc-pill-icon{width:16px;height:16px;flex-shrink:0}
-.mentors .mc-bio{font-size:14px;line-height:21px;font-weight:400;color:var(--mc-paragraph);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.mc-footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:auto}
-.mentors .mc-free{display:inline-flex;flex-shrink:0;align-items:center;white-space:nowrap;font-size:14px;line-height:21px;font-weight:500;color:var(--mc-success)}
-.mc-gift{width:25px;height:24px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-miterlimit:10;stroke-linecap:round;stroke-linejoin:round}
+.mc-badge-icon{width:16px;height:16px;flex-shrink:0}
+/* Always three lines tall, so the strips of neighbouring cards line up. */
+.mentors .mc-bio{height:63px;font-size:14px;line-height:21px;font-weight:400;color:var(--mc-paragraph);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* MentorStats in the app, without "Stawka". */
+.mc-stats{display:flex;align-items:center;margin:0;padding:16px;border-radius:12px;background:var(--mc-neutral-10)}
+.mc-stat{display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.mc-stat-label{font-size:12px;line-height:18px;color:var(--mc-heading)}
+.mc-stat-value{margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--mc-heading)}
+.mc-stat-sep{flex-shrink:0;width:1px;height:40px;margin:0 12px;background:var(--mc-border)}
+/* MentorFeatures in the app (stacked): one line each, pinned to the card's foot. */
+.mc-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.mc-feature{display:flex;align-items:center;font-size:14px;line-height:21px;color:var(--mc-heading)}
+.mc-feature-free{font-weight:500;color:var(--mc-success)}
+.mc-feature-icon{width:25px;height:24px;margin-right:8px;flex-shrink:0}
 @media (min-width:768px){
   .mc-card{padding:24px}
   .mc-title{font-size:32px;line-height:48px}
-  .mentors .mc-spec,.mentors .mc-bio,.mentors .mc-free{font-size:16px;line-height:24px}
+  .mentors .mc-spec,.mentors .mc-bio,.mc-feature{font-size:16px;line-height:24px}
+  .mentors .mc-bio{height:72px}
+  .mc-stats{padding:16px 24px}
+  .mc-stat-label{font-size:14px;line-height:21px}
+  .mc-stat-value{font-size:20px;line-height:30px}
+  .mc-stat-sep{margin:0 16px}
 }
 @media (min-width:1024px){
   .mc-slide{flex-basis:calc((100% - 2rem - 24px)/2)}
