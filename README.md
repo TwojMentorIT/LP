@@ -145,6 +145,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-02 (bez linków "Wszyscy mentorzy" i "Dopasuj mentora" w hero)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** decyzja właściciela: hero landingu nie pokazuje już tych dwóch linków do aplikacji.
+  - **WHAT:** w `index.html` usunięto blok `.hero-links` (oba linki z ikonami i komentarz nad nimi); pod podtytułem jest od razu wyszukiwarka, jak przed wpisem o tych linkach niżej. W `assets/css/style.css` usunięto nieużywane już style `.hero-links` i `.hero-link` z ich komentarzem, a `.hero-links` zniknął ze wspólnej listy zmiennych kolorów wyszukiwarki. Kafelki kategorii i wyszukiwarka dalej prowadzą do aplikacji. Weryfikacja: `node scripts/check.js` (OK).
+
 - **2026-12-02 (plakietka "Top mentor" w jednej linii)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** na wąskiej karcie mentora plakietka "Top mentor" i specjalizacja łamały się na dwie linie.
