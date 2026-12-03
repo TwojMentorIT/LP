@@ -56,7 +56,21 @@
         <!-- Article list: newest first. Card markup and steps: README.md, section 5a. -->
         <div class="blog-grid">
           <a href="/blog-czym-jest-mentoring" class="blog-card">
-            <img class="blog-card-img" src="/assets/img/blog/czym-jest-mentoring-karta.jpg" alt="" width="800" height="533" loading="lazy" />
+            <div class="blog-card-media">
+              <div class="cover-art cover-art-center">
+                <img src="/assets/img/blog/czym-jest-mentoring-karta.jpg" alt="" width="800" height="533" loading="lazy" />
+                <svg class="cover-path cover-path-card" viewBox="0 0 2000 1333" aria-hidden="true">
+                  <defs>
+                    <marker id="card-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#7337ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </marker>
+                  </defs>
+                  <circle class="cover-path-dot" cx="150" cy="1130" r="20" />
+                  <path class="cover-path-line" d="M 150 1130 C 300 1120, 420 1040, 560 940 C 700 840, 860 800, 980 720 C 1120 630, 1230 560, 1280 450 C 1330 330, 1290 200, 1160 150 C 1000 100, 780 120, 670 200 C 560 290, 550 470, 580 580 C 610 660, 680 685, 740 680" />
+                  <path class="cover-path-line" d="M 1265 745 C 1380 680, 1480 615, 1620 610 C 1760 605, 1860 660, 1950 745" marker-end="url(#card-arrow)" />
+                </svg>
+              </div>
+            </div>
             <div class="blog-card-body">
               <p class="blog-meta"><time datetime="2026-12-03">03.12.2026</time> | 5 min czytania</p>
               <h2>Jak mentoring w IT pomaga juniorom na rynku pracy?</h2>
