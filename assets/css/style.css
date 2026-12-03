@@ -382,6 +382,15 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .chart-bar-soft{background:#b9a2f5}
 .chart-value{font-size:15px;font-weight:700;color:var(--purple);text-align:right}
 @media (max-width:680px){.chart{padding:20px}.chart-row{grid-template-columns:1fr 44px;gap:6px 12px}.chart-label{grid-column:1/-1}}
+.trait-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 32px}
+.trait-card{position:relative;padding:22px 22px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.trait-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#e4dcfa}
+.trait-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.trait-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:var(--purple);color:#fff}
+.trait-num{font-size:28px;font-weight:800;line-height:1;color:var(--purple-soft-2)}
+.article-body .trait-card h3{font-size:17px;margin:0 0 6px;line-height:1.3}
+.article-body .trait-card p{font-size:15px;line-height:1.6;margin:0}
+@media (max-width:680px){.trait-grid{grid-template-columns:1fr}}
 .article-quote{margin:32px 0;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}
 .article-quote p{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:10px}
 .article-quote cite{font-style:normal;font-size:14px;font-weight:700;color:var(--purple)}
