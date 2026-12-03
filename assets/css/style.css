@@ -75,6 +75,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .header-actions{display:flex;align-items:center;gap:12px}
 .nav-toggle{display:none;line-height:1.6}
 .nav-toggle-close{display:none}
+.nav-blog{display:none}
 .nav-link{font-size:14px;font-weight:700;color:var(--slate);padding:12px 10px;border-radius:var(--radius-pill);transition:color .2s}
 .nav-link:hover,.nav-link[aria-current="page"]{color:var(--purple)}
 
@@ -393,12 +394,15 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
   /* No hamburger on a phone: "Profil" opens the drawer with both actions and turns into its X. */
   .header-actions{display:none}
   .nav-toggle{display:inline-flex}
+  /* On a phone Blog sits beside "Profil", so the drawer does not repeat it. */
+  .header-inner{gap:8px}
+  .nav-blog{display:inline-flex;margin-left:auto;height:46.4px;padding:0 18px}
+  .header-actions .nav-link{display:none}
   .nav-toggle[aria-expanded="true"]{width:46.4px;height:46.4px;padding:0}
   .nav-toggle[aria-expanded="true"] .nav-toggle-label{display:none}
   .nav-toggle[aria-expanded="true"] .nav-toggle-close{display:block}
   .header-actions.open{display:flex;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;gap:12px;border-top:1px solid var(--line)}
   .header-actions.open .btn{width:100%}
-  .header-actions.open .nav-link{text-align:center}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
 }
