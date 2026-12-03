@@ -355,8 +355,14 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .article-cover{max-width:1040px;height:176px;margin:0 auto 40px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359)}
 @media (max-width:980px){.article-cover{height:144px}}
 @media (max-width:680px){.article-cover{height:112px;margin-bottom:28px}.article-page{padding-top:20px}}
-.article-cover.article-cover-img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 35%;background:var(--purple-soft)}
-@media (max-width:680px){.article-cover.article-cover-img{aspect-ratio:3/2}}
+.article-cover.article-cover-photo{position:relative;overflow:hidden;height:auto;aspect-ratio:21/9;background:var(--purple-soft)}
+@media (max-width:680px){.article-cover.article-cover-photo{aspect-ratio:3/2}}
+.cover-art{position:absolute;left:0;top:35%;width:100%;transform:translateY(-35%)}
+.cover-art img{display:block;width:100%;height:auto}
+.cover-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.cover-path-line{fill:none;stroke:#7337ff;stroke-width:9;stroke-linecap:round;stroke-dasharray:18 16;animation:cover-crawl 1.6s linear infinite}
+@keyframes cover-crawl{to{stroke-dashoffset:-34}}
+@media (prefers-reduced-motion:reduce){.cover-path-line{animation:none}}
 .article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}

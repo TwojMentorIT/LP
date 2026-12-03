@@ -48,7 +48,19 @@
   <main id="main">
     <section class="section article-page" aria-labelledby="article-title">
       <div class="container">
-        <img class="article-cover article-cover-img" src="/assets/img/blog/czym-jest-mentoring.jpg" alt="Dwie kobiety rozmawiają przy biurku nad notatkami" width="1600" height="1067" fetchpriority="high" />
+        <div class="article-cover article-cover-photo">
+          <div class="cover-art">
+            <img src="/assets/img/blog/czym-jest-mentoring.jpg" alt="Dwie kobiety rozmawiają przy biurku nad notatkami" width="1600" height="1067" fetchpriority="high" />
+            <svg class="cover-path" viewBox="0 0 1600 1067" aria-hidden="true">
+              <defs>
+                <marker id="cover-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                  <path d="M1 1 L9 5 L1 9" fill="none" stroke="#7337ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <path class="cover-path-line" d="M 905 520 C 960 540, 1030 500, 1035 430 C 1040 360, 965 345, 970 405 C 975 470, 1080 450, 1125 375" marker-end="url(#cover-arrow)" />
+            </svg>
+          </div>
+        </div>
         <article class="article">
           <div class="article-head">
             <a href="/blog" class="article-back">&lt;- Wszystkie wpisy</a>
