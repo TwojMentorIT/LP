@@ -169,6 +169,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (artykuł "Czym jest mentoring w IT?")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** pierwszy artykuł na blogu, napisany na podstawie rozdziałów 1 (Wstęp) i 2 (Czym jest mentoring?) e-booka "Zacznij dziś. Buduj jutro - przewodnik dla mentorów".
+  - **WHAT:** nowa strona `blog-czym-jest-mentoring.html` (`/blog-czym-jest-mentoring`) ze wzoru artykułu, bez okładki, autor "Zespół TwójMentor.IT". Dane o rynku pracy z podanym źródłem (No Fluff Jobs, Antyweb, raport No Fluff Jobs i Uniwersytetu SWPS), cytat Josefa Albersa. W `blog.html` blok "Pierwsze artykuły już wkrótce" zastąpiono siatką z kartą artykułu. Nowy styl cytatu `.article-quote` w `assets/css/style.css`. Wpisy w `sitemap.xml`, `mapa-strony.html` (pod "Blog") i `llms.txt`. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie i telefonie 375 px.
+
 - **2026-12-03 (strona /blog i wzór artykułu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** LP ma mieć blog z artykułami. Na start strona listy i gotowy wzór artykułu, bez treści; artykuły dojdą później.

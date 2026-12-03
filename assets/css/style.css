@@ -357,6 +357,9 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .article-body p{margin-bottom:18px}
 .article-body ul,.article-body ol{padding-left:24px;margin-bottom:18px}
 .article-body a{color:var(--purple);text-decoration:underline}
+.article-quote{margin:32px 0;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}
+.article-quote p{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:10px}
+.article-quote cite{font-style:normal;font-size:14px;font-weight:700;color:var(--purple)}
 .article-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}
 .article-cta p{font-size:18px;font-weight:700;color:var(--ink)}
 
