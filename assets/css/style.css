@@ -381,6 +381,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .stat-tile-accent .stat-year{color:#d9c2ff}
 .stat-tile-accent .stat-num{color:#fff}
 .stat-tile-accent .stat-text{color:#ede4ff}
+@media (max-width:680px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-tile{padding:18px 18px}.stat-num{font-size:40px}.stat-tile-accent{grid-column:1/-1}}
 .chart{display:flex;flex-direction:column;gap:14px;padding:24px 28px;background:var(--purple-soft);border-radius:var(--radius)}
 .chart-row{display:grid;grid-template-columns:180px 1fr 48px;gap:14px;align-items:center}
 .chart-label{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
