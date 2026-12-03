@@ -169,6 +169,14 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (zakładka "Blog" nazywa się teraz "Artykuły")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** decyzja Bartka o nazwie sekcji.
+  - **WHAT:** na wszystkich stronach i we wzorze artykułu (`scripts/szablon-artykulu-bloga.html`) link w nagłówku (desktop `.nav-link`, telefon `.nav-blog`) i w stopce ma tekst "Artykuły"; na `blog.html` nagłówek `<h1>` "Artykuły", `<title>` "Artykuły o nauce IT i mentoringu - TwójMentor.IT" i nowy `meta description`; w `<title>` artykułów i wzoru końcówka "- TwójMentor.IT" zamiast "- Blog TwójMentor.IT"; wpis w `mapa-strony.html`. Adres `/blog`, nazwy plików i klasy CSS celowo bez zmian, żeby nie psuć linków. Weryfikacja: `node scripts/check.js` (OK), podgląd nagłówka na desktopie i telefonie.
+- **2026-12-03 (link "Blog" w nagłówku w kolorze primary)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** na desktopie link "Blog" w nagłówku był szary (`--slate`) i ginął obok fioletowych przycisków.
+  - **WHAT:** w `assets/css/style.css` `.nav-link` ma kolor `--purple` (jak przycisk "Blog" na telefonie, `.nav-blog`), a po najechaniu i na stronie `/blog` (`aria-current="page"`) jasnofioletowe tło `--purple-soft` w kształcie pigułki zamiast zmiany koloru; poziomy odstęp wewnętrzny 14 px zamiast 10 px, żeby tło nie dotykało tekstu. Dotyczy wszystkich stron. Weryfikacja: `node scripts/check.js` (OK), podgląd nagłówka na desktopie.
 - **2026-12-03 (kolumna artykułu znów na środku)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** po przesunięciu artykułu do lewego marginesu kolumna 720 px zostawiała na szerokim ekranie dużą pustą przestrzeń po prawej i strona wyglądała na przesuniętą; chodziło o to, żeby tekst pokrywał się z krawędziami zdjęcia.
