@@ -355,6 +355,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .article-cover{max-width:1040px;height:176px;margin:0 auto 40px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359)}
 @media (max-width:980px){.article-cover{height:144px}}
 @media (max-width:680px){.article-cover{height:112px;margin-bottom:28px}.article-page{padding-top:20px}}
+.article-cover.article-cover-img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 35%;background:var(--purple-soft)}
+@media (max-width:680px){.article-cover.article-cover-img{aspect-ratio:3/2}}
 .article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}
@@ -398,9 +400,19 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .trait-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#e4dcfa}
 .trait-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .trait-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:var(--purple);color:#fff}
-.trait-num{font-size:28px;font-weight:800;line-height:1;color:var(--purple-soft-2)}
 .article-body .trait-card h3{font-size:17px;margin:0 0 6px;line-height:1.3}
 .article-body .trait-card p{font-size:15px;line-height:1.6;margin:0}
+.trait-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trait-card-accent{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.level-bar{display:flex;height:40px;border-radius:12px;overflow:hidden;background:#fff}
+.level-seg{display:block;height:100%}
+.level-senior{background:var(--purple)}
+.level-mid{background:#b9a2f5}
+.level-junior{background:#ff8a3d}
+.level-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--slate)}
+.level-legend b{color:var(--ink)}
+.level-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+@media (max-width:860px){.trait-grid-3{grid-template-columns:1fr}}
 @media (max-width:680px){.trait-grid{grid-template-columns:1fr}}
 .article-quote{margin:32px 0;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}
 .article-quote p{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:10px}
