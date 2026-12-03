@@ -407,6 +407,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .trait-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:var(--purple);color:#fff}
 .article-body .trait-card h3{font-size:17px;margin:0 0 6px;line-height:1.3}
 .article-body .trait-card p{font-size:15px;line-height:1.6;margin:0}
+.trait-icon img{display:block;width:24px;height:24px}
 .trait-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .trait-card-accent{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
 @media (max-width:860px){.trait-grid-3{grid-template-columns:1fr}}
