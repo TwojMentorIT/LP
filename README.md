@@ -21,7 +21,7 @@ Ten plik jest dokumentacją dla ludzi i agentów AI. Przeczytaj sekcję 1 przed 
 
 ## 2. Opis repozytorium
 
-Serwis jest w fazie przedpremierowej: głównym celem strony jest zapis na listę oczekujących (formularz MailerLite w oknie modalnym) oraz przedstawienie oferty dla uczniów i mentorów. Aplikacja właściwa działa pod osobnym adresem (app.itmentor.it, wg regulaminu) i nie jest częścią tego repozytorium.
+Serwis działa: strona przedstawia ofertę dla uczniów i mentorów i prowadzi do aplikacji (https://app.twojmentor.it), w której zakłada się konto, loguje i wyszukuje mentorów. Aplikacja nie jest częścią tego repozytorium. Okno zapisu na listę oczekujących (MailerLite) zostało z czasów przed startem: jest jeszcze w kodzie stron, ale żaden przycisk go nie otwiera, a `blog.html` i artykuły bloga go nie mają.
 
 Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależności). Język serwisu: polski (`lang="pl"`).
 
@@ -30,6 +30,7 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   index.html                    strona główna (/)
   zostan-mentorem.html          oferta dla mentorów (/zostan-mentorem)
   faq.html                      pytania i odpowiedzi (/faq)
+  blog.html                     lista artykułów bloga (/blog); artykuły to pliki blog-<slug>.html (sekcja 5a)
   regulamin.html                regulamin serwisu (/regulamin)
   licencje.html                 znaki towarowe i licencje ikon (/licencje)
   polityka-prywatnosci.html     polityka prywatności (/polityka-prywatnosci)
@@ -46,10 +47,11 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   assets/img/tech/              ikony technologii skopiowane z aplikacji (pigułki w kartach mentorów)
   scripts/serve.js              lokalny podgląd emulujący routing GitHub Pages
   scripts/check.js              walidator zasad z tego pliku
+  scripts/szablon-artykulu-bloga.html   wzór artykułu bloga (noindex, nie jest stroną serwisu)
   README.md, CLAUDE.md, AGENTS.md   dokumentacja i wskazówki dla agentów
 ```
 
-Elementy wspólne (nagłówek, stopka, modal zapisu MailerLite) są skopiowane do każdej strony HTML. Zmiana w jednym z nich wymaga zmiany we wszystkich stronach (`index.html`, `zostan-mentorem.html`, `faq.html`, `regulamin.html`, `polityka-prywatnosci.html`, `licencje.html`, `mapa-strony.html`, `404.html`).
+Elementy wspólne (nagłówek z linkiem "Blog", stopka, modal zapisu MailerLite) są skopiowane do każdej strony HTML. Zmiana w jednym z nich wymaga zmiany we wszystkich stronach (`index.html`, `zostan-mentorem.html`, `faq.html`, `blog.html`, `regulamin.html`, `polityka-prywatnosci.html`, `licencje.html`, `mapa-strony.html`, `404.html`, każdy artykuł `blog-*.html` i `scripts/szablon-artykulu-bloga.html`). Blog i artykuły nie mają modala MailerLite.
 
 `404.html` ma pełny układ LP (nagłówek, stopka, modal, styl hero z gradientem i przyciski z `style.css`), a dodatkowo: skrypt przekierowujący `/x/` na `/x` na samym początku `<head>`, `<meta name="robots" content="noindex">` i brak canonical. Strona jest serwowana pod dowolnym nieistniejącym adresem, dlatego używa wyłącznie linków root-absolute.
 
@@ -89,6 +91,28 @@ Reguły:
 4. Dodaj wpis w `sitemap.xml` (z `lastmod`), w `mapa-strony.html` oraz w `llms.txt`.
 5. Dodaj link w nawigacji lub stopce wszystkich stron, jeśli strona ma być odkrywalna.
 6. `node scripts/check.js`, następnie dziennik zmian (sekcja 10).
+
+## 5a. Checklista: nowy artykuł na blogu
+
+1. Skopiuj `scripts/szablon-artykulu-bloga.html` do katalogu głównego jako `blog-<slug>.html` (adres `/blog-<slug>`, slug małymi literami bez polskich znaków, słowa oddzielone `-`). Podkatalog `/blog/...` jest niemożliwy (sekcja 4).
+2. Uzupełnij wszystkie miejsca w nawiasach kwadratowych: `<title>`, `meta description`, canonical `https://twojmentor.it/blog-<slug>`, tytuł (`<h1>`), autora, datę (`datetime` w formacie RRRR-MM-DD), czas czytania i treść. Usuń komentarz na górze pliku i `<meta name="robots" content="noindex">`.
+3. Obrazek okładki jest opcjonalny: `/assets/img/blog/<slug>.webp`, 1200x675 (16:9), z opisowym `alt`. Bez obrazka usuń linię `<img class="article-cover">`.
+4. W `blog.html` dodaj kartę na górze listy (najnowsze pierwsze). Przy pierwszym artykule zastąp blok `.blog-empty` siatką `<div class="blog-grid">`. Wzór karty (bez obrazka usuń linię `<img>`):
+
+```html
+<a href="/blog-<slug>" class="blog-card">
+  <img src="/assets/img/blog/<slug>.webp" width="1200" height="675" alt="[opis obrazka]" class="blog-card-img" loading="lazy" />
+  <div class="blog-card-body">
+    <p class="blog-meta"><time datetime="RRRR-MM-DD">DD.MM.RRRR</time> | [N] min czytania</p>
+    <h2>[Tytuł artykułu]</h2>
+    <p>[Zajawka: 1-2 zdania.]</p>
+    <span class="blog-card-more">Czytaj dalej</span>
+  </div>
+</a>
+```
+
+5. Dodaj artykuł do `sitemap.xml` (z `lastmod`; zaktualizuj też `lastmod` strony `/blog`), do `mapa-strony.html` (pod "Blog") i do `llms.txt`.
+6. Tekst artykułu przepuść przez zasady z sekcji 6 (tylko ASCII w interpunkcji), potem `node scripts/check.js` i dziennik zmian (sekcja 10).
 
 ## 6. Pisanie treści (SEO i "zero markerów AI")
 
@@ -144,6 +168,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
   - **WHAT:** co dokładnie zmieniono (pliki, zachowanie, skutki, sposób weryfikacji).
 
 Wpisy:
+
+- **2026-12-03 (strona /blog i wzór artykułu)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** LP ma mieć blog z artykułami. Na start strona listy i gotowy wzór artykułu, bez treści; artykuły dojdą później.
+  - **WHAT:** nowa strona `blog.html` (`/blog`): nagłówek, wstęp i blok "Pierwsze artykuły już wkrótce" z przyciskiem "Znajdź mentora" (`https://app.twojmentor.it/mentors/search`), bez modala MailerLite. Wzór artykułu w `scripts/szablon-artykulu-bloga.html` (`noindex`, katalog `/scripts/` jest wyłączony w `robots.txt`): tytuł, autor, data, czas czytania, opcjonalna okładka, treść i na końcu ramka "Znajdź mentora". Artykuły to pliki `blog-<slug>.html`; kroki i wzór karty w nowej sekcji 5a. Link "Blog" dodano w nagłówku (przed "Chcę zostać mentorem"; na telefonie w szufladzie "Profil") i w stopce (kolumna "Pomoc") wszystkich 8 stron. Style w `assets/css/style.css` (`.nav-link`, `.blog-*`, `.article*`). Wpisy w `sitemap.xml` (także `lastmod` mapy strony), `mapa-strony.html` i `llms.txt`. Poprawiono nieaktualne zdania o fazie przedpremierowej i liście oczekujących w sekcji 2 tego pliku i w `llms.txt`. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie 1280 px i telefonie 375 px.
 
 - **2026-12-02 ("Najbliższy termin" na karcie mentora)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
