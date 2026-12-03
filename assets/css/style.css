@@ -364,8 +364,10 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-path-dot{fill:#7337ff}
 .cover-art-center{top:50%;transform:translateY(-50%)}
 .blog-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--purple-soft)}
-.cover-path-card .cover-path-line{stroke-width:26;stroke-dasharray:36 60}
-.cover-path-card{filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
+.cover-path-card .cover-path-line{stroke-width:46;stroke-dasharray:69 115}
+.cover-path-card .cover-path-dot{r:58px}
+@media (max-width:680px){.cover-path-card .cover-path-line{stroke-width:16;stroke-dasharray:24 40}.cover-path-card .cover-path-dot{r:20px}}
+
 .article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}
