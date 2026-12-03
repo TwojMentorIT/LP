@@ -336,7 +336,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .blog-head{max-width:720px;margin-bottom:40px}
 .blog-lead{margin-top:14px;font-size:18px}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.blog-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.blog-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px 0 #e4f3f8;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .blog-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .blog-card-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--purple-soft)}
 .blog-card-body{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px;flex:1}

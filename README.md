@@ -169,6 +169,10 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (cień pod kartą artykułu na blogu)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** białe karty z ramką na stronie głównej (karty mentorów, `.mc-card`) mają stały delikatny cień, a karta artykułu na `/blog` miała tylko ramkę i wyglądała płasko na tle strony.
+  - **WHAT:** `.blog-card` w `assets/css/style.css` ma ten sam stały cień co `.mc-card` (`box-shadow:0 2px 10px 0 #e4f3f8`); po najechaniu karta nadal unosi się z większym cieniem. Weryfikacja: `node scripts/check.js` (OK), podgląd `/blog` na desktopie i telefonie.
 - **2026-12-03 (nowy tytuł artykułu o mentoringu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** artykuł łączy analizę rynku pracy IT dla juniorów z opisem mentoringu, a tytuł "Czym jest mentoring w IT?" mówił tylko o drugiej części; nowy tytuł zawiera obie frazy, po których ludzie szukają ("mentoring w IT", "rynek pracy").
