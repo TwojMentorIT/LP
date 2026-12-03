@@ -350,10 +350,12 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .article-back{display:inline-block;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:20px}
 .article-title{font-size:clamp(38px,5.4vw,60px);color:var(--ink);text-wrap:balance}
 .article .blog-meta{margin:14px 0 28px}
-.article-page{padding-top:0}
-/* Same gradient as the app hero (globals.css: --app-background to --hero-gradient-end), full width under the header. */
-.article-head{position:relative;isolation:isolate;padding:clamp(40px,6vw,72px) 0 36px;margin-bottom:40px}
-.article-head::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,#f7fbfc 69.9%,#decfff 149.62%)}
+.article-page{padding-top:32px}
+/* Same cover as a mentor profile or channel without a photo in the app: preset "ocean", bg-gradient-to-br from-primary to-primary-darker. */
+.article-cover{max-width:1040px;height:176px;margin:0 auto 40px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359)}
+@media (max-width:980px){.article-cover{height:144px}}
+@media (max-width:680px){.article-cover{height:112px;margin-bottom:28px}.article-page{padding-top:20px}}
+.article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}
 .article-body h3{font-size:20px;color:var(--ink);margin:28px 0 10px}
