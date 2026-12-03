@@ -409,14 +409,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .article-body .trait-card p{font-size:15px;line-height:1.6;margin:0}
 .trait-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .trait-card-accent{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
-.level-bar{display:flex;height:40px;border-radius:12px;overflow:hidden;background:#fff}
-.level-seg{display:block;height:100%}
-.level-senior{background:var(--purple)}
-.level-mid{background:#b9a2f5}
-.level-junior{background:#ff8a3d}
-.level-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--slate)}
-.level-legend b{color:var(--ink)}
-.level-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
 @media (max-width:860px){.trait-grid-3{grid-template-columns:1fr}}
 @media (max-width:680px){.trait-grid{grid-template-columns:1fr}}
 .article-quote{margin:32px 0;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}

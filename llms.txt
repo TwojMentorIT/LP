@@ -10,7 +10,7 @@ Język serwisu: polski. Adres: https://twojmentor.it. Kontakt: devs@twojmentor.i
 - [Zostań Mentorem](https://twojmentor.it/zostan-mentorem): informacje dla osób, które chcą prowadzić sesje mentoringowe i dzielić się doświadczeniem w IT.
 - [FAQ](https://twojmentor.it/faq): odpowiedzi na najczęstsze pytania uczniów i mentorów.
 - [Blog](https://twojmentor.it/blog): artykuły o nauce IT, pracy z mentorem i rozwoju kariery.
-- [Czym jest mentoring w IT?](https://twojmentor.it/blog-czym-jest-mentoring): rynek pracy dla juniorów w IT w liczbach (2022-2025), definicja mentoringu, czym różni się od kursu i coachingu.
+- [Czym jest mentoring w IT?](https://twojmentor.it/blog-czym-jest-mentoring): odbicie rynku pracy w IT w 2025 roku w liczbach, definicja mentoringu, czym różni się od kursu i coachingu.
 
 ## Dokumenty
 
