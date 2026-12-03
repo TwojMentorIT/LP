@@ -169,6 +169,10 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (lista artykułów bez widocznego nagłówka)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** przy jednym artykule nagłówek "Artykuły" i opis pod nim były zbędne; strona ma pokazywać sam artykuł, a jej układ zostanie przerobiony, gdy artykułów będzie więcej.
+  - **WHAT:** w `blog.html` usunięto widoczny blok `.blog-head` (nagłówek i opis `.blog-lead`); `<h1>` "Artykuły" zostaje, ale ukryty klasą `.sr-only` (strona musi mieć jeden `<h1>`: wymaga tego `scripts/check.js`, korzystają z niego czytniki ekranu i wyszukiwarki). Lista zaczyna się od razu od karty artykułu. Style `.blog-head` i `.blog-lead` zostają w CSS na czas przebudowy strony. Weryfikacja: `node scripts/check.js` (OK), podgląd `/blog` na desktopie i telefonie.
 - **2026-12-03 (zakładka "Blog" nazywa się teraz "Artykuły")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** decyzja Bartka o nazwie sekcji.
