@@ -416,9 +416,15 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .level-legend b{color:var(--ink)}
 .level-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
 .trait-icon img{display:block;width:24px;height:24px}
-.trait-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.trait-card-accent{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
-@media (max-width:860px){.trait-grid-3{grid-template-columns:1fr}}
+.compare{margin:8px 0 24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.compare-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.compare-table th,.compare-table td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.compare-table thead th{border-top:0;font-size:16px;color:var(--ink);background:var(--bg-soft)}
+.compare-table tbody th{width:22%;font-weight:700;color:var(--ink)}
+.compare-table td{color:var(--slate)}
+.compare-table .compare-hl{background:var(--purple-soft);color:var(--ink)}
+.compare-table thead .compare-hl{background:var(--purple);color:#fff}
+@media (max-width:680px){.compare{border:0;background:none;overflow:visible}.compare-table thead{display:none}.compare-table,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:auto}.compare-table tr{margin-bottom:12px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}.compare-table tbody th{width:auto;border-top:0;background:var(--bg-soft)}.compare-table td{padding:10px 16px}.compare-table td::before{content:attr(data-col);display:block;font-size:13px;font-weight:700;color:var(--ink)}.compare-table td.compare-hl::before{color:var(--purple)}}
 @media (max-width:680px){.trait-grid{grid-template-columns:1fr}}
 .article-quote{margin:32px 0;padding:28px 32px;background:var(--purple-soft);border-radius:var(--radius-lg)}
 .article-quote p{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:10px}
@@ -472,3 +478,5 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
 }
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
