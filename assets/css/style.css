@@ -360,10 +360,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-art{position:absolute;left:0;top:35%;width:100%;transform:translateY(-35%)}
 .cover-art img{display:block;width:100%;height:auto}
 .cover-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
-.cover-path-line{fill:none;stroke:#7337ff;stroke-width:11;stroke-linecap:round;stroke-dasharray:22 20;animation:cover-crawl 1.6s linear infinite}
+.cover-path-line{fill:none;stroke:#7337ff;stroke-width:16;stroke-linecap:round;stroke-dasharray:24 40}
 .cover-path-dot{fill:#7337ff}
-@keyframes cover-crawl{to{stroke-dashoffset:-42}}
-@media (prefers-reduced-motion:reduce){.cover-path-line{animation:none}}
 .article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}
