@@ -346,13 +346,13 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .blog-empty{max-width:560px;margin:0 auto;text-align:center;padding:48px 32px;background:var(--bg-soft);border:1px dashed #d9d1f5;border-radius:var(--radius-lg)}
 .blog-empty h2{font-size:22px;color:var(--ink)}
 .blog-empty p{margin:10px 0 24px}
-.article{max-width:720px;margin:0 auto}
+.article{max-width:720px;margin:0}
 .article-back{display:inline-block;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:20px}
 .article-title{font-size:clamp(38px,5.4vw,60px);color:var(--ink);text-wrap:balance}
 .article .blog-meta{margin:14px 0 28px}
 .article-page{padding-top:32px}
 /* Same cover as a mentor profile or channel without a photo in the app: preset "ocean", bg-gradient-to-br from-primary to-primary-darker. */
-.article-cover{max-width:1040px;height:176px;margin:0 auto 40px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359)}
+.article-cover{max-width:720px;height:176px;margin:0 0 40px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359)}
 @media (max-width:980px){.article-cover{height:144px}}
 @media (max-width:680px){.article-cover{height:112px;margin-bottom:28px}.article-page{padding-top:20px}}
 .article-cover.article-cover-photo{position:relative;overflow:hidden;height:auto;aspect-ratio:16/9;background:var(--purple-soft)}
@@ -364,9 +364,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-path-dot{fill:#7337ff}
 .cover-art-center{top:50%;transform:translateY(-50%)}
 .blog-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--purple-soft)}
-.cover-path-card .cover-path-line{stroke-width:46;stroke-dasharray:69 115}
-.cover-path-card .cover-path-dot{r:58px}
-@media (max-width:680px){.cover-path-card .cover-path-line{stroke-width:16;stroke-dasharray:24 40}.cover-path-card .cover-path-dot{r:20px}}
+.cover-path-card .cover-path-line{stroke-width:22;stroke-dasharray:33 55}
+.cover-path-card .cover-path-dot{r:28px}
 
 .article-head{margin-bottom:36px}
 .article-head .blog-meta{margin:14px 0 0}
