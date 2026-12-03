@@ -348,7 +348,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .blog-empty p{margin:10px 0 24px}
 .article{max-width:720px;margin:0 auto}
 .article-back{display:inline-block;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:20px}
-.article-title{font-size:clamp(30px,4.2vw,44px);color:var(--ink)}
+.article-title{font-size:clamp(38px,5.4vw,60px);color:var(--ink);text-wrap:balance}
 .article .blog-meta{margin:14px 0 28px}
 .article-cover{width:100%;border-radius:var(--radius-lg);margin-bottom:32px}
 .article-body h2{font-size:26px;color:var(--ink);margin:40px 0 12px}
