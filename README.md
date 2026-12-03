@@ -169,10 +169,14 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (kolumna artykułu znów na środku)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** po przesunięciu artykułu do lewego marginesu kolumna 720 px zostawiała na szerokim ekranie dużą pustą przestrzeń po prawej i strona wyglądała na przesuniętą; chodziło o to, żeby tekst pokrywał się z krawędziami zdjęcia.
+  - **WHAT:** w `assets/css/style.css` `.article` i `.article-cover` znów są wyśrodkowane (`margin:0 auto`), przy tej samej szerokości 720 px: zdjęcie i tekst mają wspólne krawędzie i stoją na środku strony. Mniejsza okładka i cieńsza linia na karcie z poprzedniego wpisu zostają. Weryfikacja: `node scripts/check.js` (OK), pomiar w przeglądarce: lewa krawędź okładki i tytułu w tym samym miejscu, równe odstępy po obu stronach.
 - **2026-12-03 (układ strony artykułu i cieńsza linia na karcie)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** na desktopie okładka artykułu (1040 px, 16:9) zajmowała cały pierwszy ekran i tytuł był niewidoczny po wejściu; tekst stał w wyśrodkowanej kolumnie, a nie przy marginesie strony jak na `/blog`; linia na karcie bloga, dopasowana do grubości z okładki (ok. 8 px), była na małej miniaturze za gruba.
-  - **WHAT:** w `assets/css/style.css` `.article` i `.article-cover` (wspólne dla wszystkich artykułów i wzoru) stoją przy lewym marginesie strony (`margin:0`, ta sama linia co logo i nagłówek `/blog`), a okładka ma szerokość kolumny tekstu (max 720 px zamiast 1040 px), więc na desktopie tytuł widać od razu pod nią. Linia na karcie bloga (`.cover-path-card`) jest cieńsza: kreska ok. 4 px na desktopie i ok. 3,5 px na telefonie, kropka proporcjonalnie mniejsza; na telefonie bez osobnych wartości. Weryfikacja: `node scripts/check.js` (OK), podgląd artykułu i `/blog` na desktopie 1280 px i telefonie 375 px.
+  - **WHAT:** w `assets/css/style.css` `.article` i `.article-cover` (wspólne dla wszystkich artykułów i wzoru) (zmienione w następnym wpisie: znów wyśrodkowane) a okładka ma szerokość kolumny tekstu (max 720 px zamiast 1040 px), więc na desktopie tytuł widać od razu pod nią. Linia na karcie bloga (`.cover-path-card`) jest cieńsza: kreska ok. 4 px na desktopie i ok. 3,5 px na telefonie, kropka proporcjonalnie mniejsza; na telefonie bez osobnych wartości. Weryfikacja: `node scripts/check.js` (OK), podgląd artykułu i `/blog` na desktopie 1280 px i telefonie 375 px.
 - **2026-12-03 (cień pod kartą artykułu na blogu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** białe karty z ramką na stronie głównej (karty mentorów, `.mc-card`) mają stały delikatny cień, a karta artykułu na `/blog` miała tylko ramkę i wyglądała płasko na tle strony.
