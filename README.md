@@ -169,6 +169,10 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-03 (nowy tytuł artykułu o mentoringu)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** artykuł łączy analizę rynku pracy IT dla juniorów z opisem mentoringu, a tytuł "Czym jest mentoring w IT?" mówił tylko o drugiej części; nowy tytuł zawiera obie frazy, po których ludzie szukają ("mentoring w IT", "rynek pracy").
+  - **WHAT:** tytuł artykułu to teraz "Jak mentoring w IT pomaga juniorom na rynku pracy?": nagłówek `<h1>` i `<title>` w `blog-czym-jest-mentoring.html`, karta w `blog.html`, wpisy w `mapa-strony.html` i `llms.txt`; nowy `meta description` z frazami "rynek pracy w IT", "juniorów" i "mentoring w IT". Adres `/blog-czym-jest-mentoring` celowo bez zmian, żeby nie zepsuć już udostępnionych linków. Weryfikacja: `node scripts/check.js` (OK).
 - **2026-12-03 (artykuł "Czym jest mentoring w IT?")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** pierwszy artykuł na blogu, napisany na podstawie rozdziałów 1 (Wstęp) i 2 (Czym jest mentoring?) e-booka "Zacznij dziś. Buduj jutro - przewodnik dla mentorów"; skupia się na tym, czym jest mentoring, i na rynku pracy dla juniorów.
