@@ -363,6 +363,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-path-dot{fill:#7337ff}
 .cover-art-center{top:50%;transform:translateY(-50%)}
 .blog-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--purple-soft)}
+.blog-card-media-gradient{background:linear-gradient(to bottom right,#7337ff,#281359)}
 .cover-path-card .cover-path-line{stroke-width:22;stroke-dasharray:33 55}
 .cover-path-card .cover-path-dot{r:28px}
 
