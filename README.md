@@ -169,6 +169,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-04 (artykuł "Cechy dobrego mentora w IT: po czym go poznać?")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** drugi artykuł na blogu, pod wyszukiwania "cechy dobrego mentora"; pomaga uczniom wybrać mentora i pokazuje mentorom, co rozwijać.
+  - **WHAT:** nowa strona `blog-cechy-dobrego-mentora.html` (`/blog-cechy-dobrego-mentora`) zbudowana na układzie pierwszego artykułu: osiem cech jako numerowane kafelki (`.trait-grid`, numer w fioletowym kwadracie, nowa klasa `.trait-num`), sprawdzanie mentora przed sesją, sygnały ostrzegawcze, rola ucznia, kafelki z wynikami programu mentoringowego Sun Microsystems (źródło: Fortune, 12.03.2007), blok "Dopasuj mentora" i na samym końcu sekcja "Chcesz zostać mentorem?". Okładka to gradient ze wzoru (brak zdjęcia); na karcie w `blog.html` ten sam gradient, nowa klasa `.blog-card-media-gradient` w `style.css`. Karta na górze listy, wpisy w `sitemap.xml` (też `lastmod` `/blog`), `mapa-strony.html` i `llms.txt`. Weryfikacja: `node scripts/check.js` (OK), podgląd na desktopie i telefonie.
+
 - **2026-12-03 (lista artykułów bez widocznego nagłówka)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** przy jednym artykule nagłówek "Artykuły" i opis pod nim były zbędne; strona ma pokazywać sam artykuł, a jej układ zostanie przerobiony, gdy artykułów będzie więcej.
