@@ -169,6 +169,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-07 (artykuł "Pierwsza sesja z mentorem IT: jak się przygotować i o co zapytać?")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** trzeci artykuł na blogu, wybrany przez Bartka z propozycji opartych na e-booku dla mentorów (rozdziały 3 i 4); pomaga uczniowi wykorzystać pierwszą sesję, w tym darmową.
+  - **WHAT:** nowa strona `blog-pierwsza-sesja-z-mentorem.html` (`/blog-pierwsza-sesja-z-mentorem`) na układzie poprzednich artykułów: po co jest pierwsza sesja (darmowa u wielu mentorów, jak w FAQ), sześć kroków przygotowania jako numerowane kafelki (`.trait-grid`, `.trait-num`), przebieg spotkania w czterech krokach, pytania od mentora, lista pytań do mentora w czterech grupach, przykład konkretnego celu, co ustalić na koniec, co zrobić po sesji (ocena i opinia, zmiana mentora, jak w FAQ) i blok "Dopasuj mentora" na końcu. Fakty o platformie tylko z FAQ (sesje online, 30-60 minut, ocena po sesji, zmiana mentora w każdej chwili); bez danych z e-booka o 60-minutowych sesjach 1-2 razy w tygodniu i bez treści o płatnościach (sekcja 9, punkt 2). Okładka to gradient ze wzoru (brak zdjęcia); na karcie w `blog.html` ten sam gradient, klasa `.blog-card-media-gradient` przywrócona w `style.css`. Karta na górze listy, wpisy w `sitemap.xml` (też `lastmod` `/blog`), `mapa-strony.html` i `llms.txt`. Weryfikacja: `node scripts/check.js` (OK), podgląd na desktopie i telefonie.
+
 - **2026-12-07 (bez cytatu w artykule o cechach mentora)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** sprawdzenie artykułu pod kątem powielonych treści: cytat Josefa Albersa był w obu artykułach i w e-booku dla mentorów, a reszta tekstu nie pokrywa się z innymi stronami (wyszukiwanie dosłownych zdań w Google i porównanie ciągów 6 słów z naszymi stronami i e-bookiem).
