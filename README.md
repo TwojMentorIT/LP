@@ -169,6 +169,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-07 (bez cytatu w artykule o cechach mentora)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** sprawdzenie artykułu pod kątem powielonych treści: cytat Josefa Albersa był w obu artykułach i w e-booku dla mentorów, a reszta tekstu nie pokrywa się z innymi stronami (wyszukiwanie dosłownych zdań w Google i porównanie ciągów 6 słów z naszymi stronami i e-bookiem).
+  - **WHAT:** z `blog-cechy-dobrego-mentora.html` usunięto cytat Albersa (`.article-quote`) bez zastępowania go innym, na prośbę Bartka; cytat zostaje tylko w pierwszym artykule. Weryfikacja: `node scripts/check.js` (OK).
+
 - **2026-12-07 (fioletowy gradient na okładce pierwszego artykułu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** gradient z okładki artykułu o cechach mentora spodobał się Bartkowi; obie okładki mają wyglądać spójnie.
