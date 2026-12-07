@@ -170,6 +170,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-07 (cień kart w karuzeli artykułów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** po najechaniu na kartę w karuzeli "Artykuły" jej cień był ucięty prostą krawędzią z boku i od dołu.
+  - **WHAT:** w `assets/css/style.css` obszar karuzeli artykułów (`.articles .mc-viewport`) sięga na boki do brzegu kontenera (ujemny margines 24 px, ten sam odstęp wewnątrz, `scroll-padding-inline`, więc karty stoją w tym samym miejscu) i ma 56 px miejsca pod kartami przy ujemnym marginesie 32 px, więc odstęp do następnej sekcji się nie zmienia. Na telefonie następna karta dochodzi teraz do brzegu ekranu. Weryfikacja: `node scripts/check.js` (OK), podgląd po najechaniu na desktopie 1280 px, telefon 375 px bez przewijania strony w bok.
+
 - **2026-12-07 (karuzela z artykułami na stronie głównej)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** uczeń na stronie głównej ma zobaczyć artykuły z bloga i przejść do nich bez szukania linku w nagłówku.

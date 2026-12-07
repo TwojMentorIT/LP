@@ -283,7 +283,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .articles{background:var(--bg-soft);--mc-primary:var(--purple)}
 .articles-head{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:4px}
 .articles-actions{display:flex;align-items:center;gap:16px 32px;flex-wrap:wrap}
-.articles .mc-viewport{padding:24px 4px}
+/* Room for the hover shadow (--shadow): the viewport bleeds into the container's 24px padding and 32px below the section's spacing. */
+.articles .mc-viewport{margin:0 -24px -32px;padding:24px 24px 56px;scroll-padding-inline:24px}
 .articles .mc-slide{display:flex}
 .articles .blog-card{width:100%}
 @media (min-width:768px){.articles .mc-slide{flex-basis:calc((100% - 2rem - 24px)/2)}}
