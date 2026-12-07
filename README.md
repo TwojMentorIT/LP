@@ -27,7 +27,7 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
 
 ```
 /
-  index.html                    strona główna (/)
+  index.html                    strona główna (/); przed ostatnią sekcją karuzela "Artykuły" z kartami jak w blog.html (sekcja 5a)
   zostan-mentorem.html          oferta dla mentorów (/zostan-mentorem)
   faq.html                      pytania i odpowiedzi (/faq)
   blog.html                     lista artykułów bloga (/blog); artykuły to pliki blog-<slug>.html (sekcja 5a)
@@ -42,7 +42,7 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   CNAME                         domena własna (twojmentor.it), NIE usuwaj
   .nojekyll                     wyłącza Jekyll na GitHub Pages, NIE usuwaj
   assets/css/style.css          wspólne style
-  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji, karta jak w aplikacji, bez stawki), karuzela kategorii z ikonami (kopia `techCategories` z aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), modal zapisu, akordeon FAQ
+  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji, karta jak w aplikacji, bez stawki), strzałki karuzeli artykułów na stronie głównej (te same co u mentorów, ukryte, gdy wszystkie karty mieszczą się na ekranie), karuzela kategorii z ikonami (kopia `techCategories` z aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), modal zapisu, akordeon FAQ
   assets/img/                   grafiki (webp/png/svg), og-znajdz-mentora.jpg (podgląd linków), og-image.jpg (stara grafika OG, nieużywana)
   assets/img/blog/              zdjęcia artykułów: okładka 1600 px i miniatura karty 800 px (sekcja 5a)
   assets/img/tech/              ikony technologii skopiowane z aplikacji (pigułki w kartach mentorów)
@@ -111,6 +111,7 @@ Reguły:
 </a>
 ```
 
+4a. Tę samą kartę dodaj na początku karuzeli "Artykuły" na stronie głównej (`index.html`, sekcja `#artykuly`): owiń ją w `<div class="mc-slide">` i zmień `<h2>` na `<h3>`, bo nad kartami stoi nagłówek sekcji. Strzałki pojawią się same, gdy karty przestaną się mieścić na ekranie.
 5. Dodaj artykuł do `sitemap.xml` (z `lastmod`; zaktualizuj też `lastmod` strony `/blog`), do `mapa-strony.html` (pod "Blog") i do `llms.txt`.
 6. Tekst artykułu przepuść przez zasady z sekcji 6 (tylko ASCII w interpunkcji), potem `node scripts/check.js` i dziennik zmian (sekcja 10).
 
@@ -168,6 +169,21 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
   - **WHAT:** co dokładnie zmieniono (pliki, zachowanie, skutki, sposób weryfikacji).
 
 Wpisy:
+
+- **2026-12-07 (białe tło karuzeli artykułów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** Bartek nie chce jasnofioletowego tła pod sekcją "Artykuły".
+  - **WHAT:** w `assets/css/style.css` `.articles` nie ma już tła `--bg-soft`; sekcja jest biała jak "Pytania i odpowiedzi" nad nią i "Dołącz do naszej społeczności" pod nią. Weryfikacja: `node scripts/check.js` (OK), podgląd na desktopie 1280 px.
+
+- **2026-12-07 (cień kart w karuzeli artykułów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** po najechaniu na kartę w karuzeli "Artykuły" jej cień był ucięty prostą krawędzią z boku i od dołu.
+  - **WHAT:** w `assets/css/style.css` obszar karuzeli artykułów (`.articles .mc-viewport`) sięga na boki do brzegu kontenera (ujemny margines 24 px, ten sam odstęp wewnątrz, `scroll-padding-inline`, więc karty stoją w tym samym miejscu) i ma 56 px miejsca pod kartami przy ujemnym marginesie 32 px, więc odstęp do następnej sekcji się nie zmienia. Na telefonie następna karta dochodzi teraz do brzegu ekranu. Weryfikacja: `node scripts/check.js` (OK), podgląd po najechaniu na desktopie 1280 px, telefon 375 px bez przewijania strony w bok.
+
+- **2026-12-07 (karuzela z artykułami na stronie głównej)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** uczeń na stronie głównej ma zobaczyć artykuły z bloga i przejść do nich bez szukania linku w nagłówku.
+  - **WHAT:** w `index.html` nowa sekcja "Artykuły" (`#artykuly`) między "Pytania i odpowiedzi" a "Dołącz do naszej społeczności": tytuł, link "Zobacz wszystkie artykuły" do `/blog`, strzałki "Poprzedni" / "Następny" i karuzela z kartami obu artykułów (te same karty co w `blog.html`, tytuł karty jako `<h3>`). Karty są wpisane w HTML, więc widać je bez danych z aplikacji. W `assets/css/style.css` style `.articles*` (jasnofioletowe tło, na telefonie jedna karta z wystającą następną, od 768 px dwie, od 1024 px trzy) i `.blog-card h3`. W `assets/js/main.js` obsługa strzałek wydzielona z karuzeli mentorów do `bindCarouselNav` (karuzela mentorów działa bez zmian) i użyta w karuzeli artykułów; strzałki są ukryte, dopóki wszystkie karty mieszczą się na ekranie (przy dwóch artykułach na komputerze), a na telefonie, jak u mentorów, zawsze, bo karty przesuwa się palcem. Sekcja 5a ma nowy krok 4a (karta także na stronie głównej), sekcja 2 opisuje karuzelę. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie 1280 px i telefonie 375 px, test strzałek z czterema kartami doklejonymi w przeglądarce (przesunięcie o jedną kartę, "Następny" wyłączony na końcu).
 
 - **2026-12-07 (bez cytatu w artykule o cechach mentora)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
