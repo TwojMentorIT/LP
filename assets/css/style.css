@@ -280,7 +280,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 }
 
 /* ===== Articles: blog cards in the mentors carousel's viewport and arrows (.mc-*) ===== */
-.articles{background:var(--bg-soft);--mc-primary:var(--purple)}
+.articles{--mc-primary:var(--purple)}
 .articles-head{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:4px}
 .articles-actions{display:flex;align-items:center;gap:16px 32px;flex-wrap:wrap}
 /* Room for the hover shadow (--shadow): the viewport bleeds into the container's 24px padding and 32px below the section's spacing. */

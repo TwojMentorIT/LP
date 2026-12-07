@@ -170,6 +170,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-07 (białe tło karuzeli artykułów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** Bartek nie chce jasnofioletowego tła pod sekcją "Artykuły".
+  - **WHAT:** w `assets/css/style.css` `.articles` nie ma już tła `--bg-soft`; sekcja jest biała jak "Pytania i odpowiedzi" nad nią i "Dołącz do naszej społeczności" pod nią. Weryfikacja: `node scripts/check.js` (OK), podgląd na desktopie 1280 px.
+
 - **2026-12-07 (cień kart w karuzeli artykułów)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** po najechaniu na kartę w karuzeli "Artykuły" jej cień był ucięty prostą krawędzią z boku i od dołu.
