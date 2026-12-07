@@ -338,6 +338,99 @@
       </div>
     </section>
 
+    <!-- ======= ARTYKUŁY ======= -->
+    <!-- Same cards as blog.html, newest first; a new article goes here too (README.md, section 5a). -->
+    <section class="section articles" id="artykuly" aria-labelledby="articles-title">
+      <div class="container">
+        <div class="articles-head reveal">
+          <h2 id="articles-title" class="section-title">Artykuły</h2>
+          <div class="articles-actions">
+            <a href="/blog" class="link-arrow">Zobacz wszystkie artykuły
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div class="mc-nav" id="articlesNav" hidden>
+              <button type="button" class="mc-nav-btn" id="prevArticle" aria-label="Poprzedni artykuł">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Poprzedni</span>
+              </button>
+              <button type="button" class="mc-nav-btn" id="nextArticle" aria-label="Następny artykuł">
+                <span>Następny</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-viewport reveal" id="articlesViewport">
+          <div class="mc-track">
+            <div class="mc-slide">
+              <a href="/blog-pierwsza-sesja-z-mentorem" class="blog-card">
+                <div class="blog-card-media cover-tint">
+                  <div class="cover-art cover-art-center">
+                    <img src="/assets/img/blog/pierwsza-sesja-z-mentorem-karta.jpg" alt="" width="800" height="533" loading="lazy" />
+                    <svg class="cover-path cover-path-card" viewBox="0 0 2000 1333" aria-hidden="true">
+                      <path class="cover-doodle" d="M560 520l-69-56M530 620h-94M560 720l-69 56" transform="translate(-60 -20) rotate(25 640 620)" />
+                      <path class="cover-doodle" d="M1330 110q10 70 80 80q-70 10-80 80q-10-70-80-80q70-10 80-80zM1480 260q6 34 40 40q-34 6-40 40q-6-34-40-40q34-6 40-40z" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-meta"><time datetime="2026-12-07">07.12.2026</time> | 6 min czytania</p>
+                  <h3>Pierwsza sesja z mentorem IT: jak się przygotować i o co zapytać?</h3>
+                  <p>Jak przygotować się do pierwszego spotkania z mentorem, jak ono wygląda i jakie pytania warto zadać.</p>
+                  <span class="blog-card-more">Czytaj dalej</span>
+                </div>
+              </a>
+            </div>
+            <div class="mc-slide">
+              <a href="/blog-cechy-dobrego-mentora" class="blog-card">
+                <div class="blog-card-media cover-tint">
+                  <div class="cover-art cover-art-center">
+                    <img src="/assets/img/blog/cechy-dobrego-mentora-karta.jpg" alt="" width="800" height="533" loading="lazy" />
+                    <svg class="cover-path cover-path-card" viewBox="0 0 2000 1333" aria-hidden="true">
+                      <path class="cover-doodle" d="M112 162h275a50 50 0 0 1 50 50v112a50 50 0 0 1-50 50h-50v56l-62-56H112a50 50 0 0 1-50-50v-112a50 50 0 0 1 50-50z" />
+                      <path class="cover-doodle" d="M1637 263l69-56M1669 362h94M1637 462l69 56" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-meta"><time datetime="2026-12-04">04.12.2026</time> | 6 min czytania</p>
+                  <h3>Cechy dobrego mentora w IT: po czym go poznać?</h3>
+                  <p>Osiem cech dobrego mentora, jak sprawdzić go przed pierwszą sesją i na jakie sygnały ostrzegawcze uważać.</p>
+                  <span class="blog-card-more">Czytaj dalej</span>
+                </div>
+              </a>
+            </div>
+            <div class="mc-slide">
+              <a href="/blog-czym-jest-mentoring" class="blog-card">
+                <div class="blog-card-media cover-tint">
+                  <div class="cover-art cover-art-center">
+                    <img src="/assets/img/blog/czym-jest-mentoring-karta.jpg" alt="" width="800" height="533" loading="lazy" />
+                    <svg class="cover-path cover-path-card" viewBox="0 0 2000 1333" aria-hidden="true">
+                      <defs>
+                        <marker id="card-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                          <path d="M1 1 L9 5 L1 9" fill="none" stroke="#7337ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </marker>
+                      </defs>
+                      <circle class="cover-path-dot" cx="150" cy="1130" r="20" />
+                      <path class="cover-path-line" d="M 150 1130 C 300 1120, 420 1040, 560 940 C 700 840, 860 800, 980 720 C 1120 630, 1230 560, 1280 450 C 1330 330, 1290 200, 1160 150 C 1000 100, 780 120, 670 200 C 560 290, 550 470, 580 580 C 610 660, 680 685, 740 680" />
+                      <path class="cover-path-line" d="M 1265 745 C 1380 680, 1480 615, 1620 610 C 1760 605, 1860 660, 1950 745" marker-end="url(#card-arrow)" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-meta"><time datetime="2026-12-03">03.12.2026</time> | 5 min czytania</p>
+                  <h3>Jak mentoring w IT pomaga juniorom na rynku pracy?</h3>
+                  <p>Rynek IT znów rośnie. Co mówią dane za 2025 rok, czym jest mentoring i czym różni się od kursu i coachingu.</p>
+                  <span class="blog-card-more">Czytaj dalej</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= CTA ======= -->
     <section class="section cta" id="cta" aria-labelledby="cta-title">
       <div class="container">

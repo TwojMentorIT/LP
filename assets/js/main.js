@@ -335,7 +335,8 @@
     return slide;
   };
 
-  const initMentorsCarousel = (viewport, prev, next) => {
+  // Prev/next arrows of an .mc-viewport carousel; returns the function that re-reads their state.
+  const bindCarouselNav = (viewport, prev, next) => {
     const update = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
       prev.disabled = viewport.scrollLeft <= 1;
@@ -351,7 +352,11 @@
     prev.addEventListener("click", () => step(-1));
     next.addEventListener("click", () => step(1));
     viewport.addEventListener("scroll", update, { passive: true });
+    return update;
+  };
 
+  const initMentorsCarousel = (viewport, prev, next) => {
+    const update = bindCarouselNav(viewport, prev, next);
     const refit = () => viewport.querySelectorAll(".mc-pills").forEach(fitPills);
     let rt;
     window.addEventListener("resize", () => {
@@ -385,6 +390,26 @@
       })
       // A failed feed leaves the section hidden; nothing else on the page depends on it.
       .catch(() => {});
+  }
+
+  /* ---- Articles carousel: static cards; the arrows show only while some card is out of view ---- */
+  const articlesViewport = document.getElementById("articlesViewport");
+  const articlesNav = document.getElementById("articlesNav");
+  const prevArticle = document.getElementById("prevArticle");
+  const nextArticle = document.getElementById("nextArticle");
+  if (articlesViewport && articlesNav && prevArticle && nextArticle) {
+    const update = bindCarouselNav(articlesViewport, prevArticle, nextArticle);
+    const refresh = () => {
+      articlesNav.hidden = articlesViewport.scrollWidth <= articlesViewport.clientWidth + 1;
+      update();
+    };
+    let at;
+    window.addEventListener("resize", () => {
+      clearTimeout(at);
+      at = setTimeout(refresh, 100);
+    });
+    window.addEventListener("load", refresh);
+    refresh();
   }
 
   /* ---- Hero search: a vanilla copy of the app's SearchAutoComplete, submits to the app's results page ---- */
