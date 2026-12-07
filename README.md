@@ -185,6 +185,11 @@ Wpisy:
   - **WHY:** uczeń na stronie głównej ma zobaczyć artykuły z bloga i przejść do nich bez szukania linku w nagłówku.
   - **WHAT:** w `index.html` nowa sekcja "Artykuły" (`#artykuly`) między "Pytania i odpowiedzi" a "Dołącz do naszej społeczności": tytuł, link "Zobacz wszystkie artykuły" do `/blog`, strzałki "Poprzedni" / "Następny" i karuzela z kartami obu artykułów (te same karty co w `blog.html`, tytuł karty jako `<h3>`). Karty są wpisane w HTML, więc widać je bez danych z aplikacji. W `assets/css/style.css` style `.articles*` (jasnofioletowe tło, na telefonie jedna karta z wystającą następną, od 768 px dwie, od 1024 px trzy) i `.blog-card h3`. W `assets/js/main.js` obsługa strzałek wydzielona z karuzeli mentorów do `bindCarouselNav` (karuzela mentorów działa bez zmian) i użyta w karuzeli artykułów; strzałki są ukryte, dopóki wszystkie karty mieszczą się na ekranie (przy dwóch artykułach na komputerze), a na telefonie, jak u mentorów, zawsze, bo karty przesuwa się palcem. Sekcja 5a ma nowy krok 4a (karta także na stronie głównej), sekcja 2 opisuje karuzelę. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na desktopie 1280 px i telefonie 375 px, test strzałek z czterema kartami doklejonymi w przeglądarce (przesunięcie o jedną kartę, "Następny" wyłączony na końcu).
 
+- **2026-12-07 (bez cytatu w artykule o cechach mentora)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** sprawdzenie artykułu pod kątem powielonych treści: cytat Josefa Albersa był w obu artykułach i w e-booku dla mentorów, a reszta tekstu nie pokrywa się z innymi stronami (wyszukiwanie dosłownych zdań w Google i porównanie ciągów 6 słów z naszymi stronami i e-bookiem).
+  - **WHAT:** z `blog-cechy-dobrego-mentora.html` usunięto cytat Albersa (`.article-quote`) bez zastępowania go innym, na prośbę Bartka; cytat zostaje tylko w pierwszym artykule. Weryfikacja: `node scripts/check.js` (OK).
+
 - **2026-12-07 (fioletowy gradient na okładce pierwszego artykułu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** gradient z okładki artykułu o cechach mentora spodobał się Bartkowi; obie okładki mają wyglądać spójnie.
