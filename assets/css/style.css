@@ -426,6 +426,14 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .level-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
 .trait-icon img{display:block;width:24px;height:24px}
 .trait-num{font-size:20px;font-weight:800;line-height:1}
+.article-body .timeline{list-style:none;padding:0;margin:8px 0 32px}
+.timeline-step{position:relative;padding:0 0 28px 60px}
+.timeline-step:last-child{padding-bottom:0}
+.timeline-step::before{content:"";position:absolute;left:19px;top:48px;bottom:6px;border-left:2px dashed var(--purple)}
+.timeline-step:last-child::before{display:none}
+.timeline-dot{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;font-size:17px;font-weight:800;line-height:1}
+.article-body .timeline-step h3{margin:7px 0 6px;font-size:18px}
+.article-body .timeline-step p{margin:0}
 .compare{margin:8px 0 24px;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff}
 .compare-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.5}
 .compare-table th,.compare-table td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
