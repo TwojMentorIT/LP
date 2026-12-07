@@ -169,6 +169,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-07 (fioletowy gradient na okładce pierwszego artykułu)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** gradient z okładki artykułu o cechach mentora spodobał się Bartkowi; obie okładki mają wyglądać spójnie.
+  - **WHAT:** okładka `blog-czym-jest-mentoring.html` i jej karta w `blog.html` dostały klasę `.cover-tint` (fioletowy gradient od lewego dolnego rogu, ten sam co w artykule o cechach mentora). Przerywana linia zostaje bez zmian. Weryfikacja: `node scripts/check.js` (OK), podgląd okładki i karty.
+
 - **2026-12-04 (artykuł "Cechy dobrego mentora w IT: po czym go poznać?")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** drugi artykuł na blogu, pod wyszukiwania "cechy dobrego mentora"; pomaga uczniom wybrać mentora i pokazuje mentorom, co rozwijać.
