@@ -169,10 +169,10 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
-- **2026-12-07 (nowy cytat w artykule o cechach mentora)**
+- **2026-12-07 (bez cytatu w artykule o cechach mentora)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** sprawdzenie artykułu pod kątem powielonych treści: cytat Josefa Albersa był w obu artykułach i w e-booku dla mentorów, a reszta tekstu nie pokrywa się z innymi stronami (wyszukiwanie dosłownych zdań w Google i porównanie ciągów 6 słów z naszymi stronami i e-bookiem).
-  - **WHAT:** w `blog-cechy-dobrego-mentora.html` cytat Albersa zastąpiony słowami Isaaca Newtona "Jeśli widzę dalej, to dlatego, że stoję na ramionach olbrzymów." z listu do Roberta Hooke'a (1676), który pasuje do nauki od bardziej doświadczonych. Cytat Albersa zostaje tylko w pierwszym artykule. Weryfikacja: `node scripts/check.js` (OK).
+  - **WHAT:** z `blog-cechy-dobrego-mentora.html` usunięto cytat Albersa (`.article-quote`) bez zastępowania go innym, na prośbę Bartka; cytat zostaje tylko w pierwszym artykule. Weryfikacja: `node scripts/check.js` (OK).
 
 - **2026-12-07 (fioletowy gradient na okładce pierwszego artykułu)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
