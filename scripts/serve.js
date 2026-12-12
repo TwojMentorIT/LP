@@ -1,4 +1,4 @@
-// Local preview that mimics GitHub Pages routing (extensionless .html, 301 for directories, 404.html).
+// Local preview that mimics GitHub Pages routing (extensionless .html first, 301 for directories, 404.html).
 // Usage: node scripts/serve.js [port]   (default 8080)
 const http = require("http");
 const fs = require("fs");
@@ -20,11 +20,11 @@ function resolve(urlPath) {
   const abs = path.join(ROOT, rel);
   if (!abs.startsWith(ROOT)) return { status: 404 };
   if (isFile(abs)) return { status: 200, file: abs };
+  if (!urlPath.endsWith("/") && isFile(abs + ".html")) return { status: 200, file: abs + ".html" };
   if (isDir(abs)) {
     if (!urlPath.endsWith("/")) return { status: 301, location: urlPath + "/" };
     if (isFile(path.join(abs, "index.html"))) return { status: 200, file: path.join(abs, "index.html") };
   }
-  if (!urlPath.endsWith("/") && isFile(abs + ".html")) return { status: 200, file: abs + ".html" };
   return { status: 404 };
 }
 

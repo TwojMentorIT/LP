@@ -693,30 +693,6 @@
     });
   }
 
-  /* ---- Modal: Zapisz się ---- */
-  const modal = document.getElementById("signupModal");
-  const modalCloseBtn = document.getElementById("modalClose");
-  const signupBtns = document.querySelectorAll(".js-signup-open");
-  if (modal && signupBtns.length) {
-    const openModal = () => {
-      modal.removeAttribute("hidden");
-      document.body.style.overflow = "hidden";
-      modalCloseBtn && modalCloseBtn.focus();
-    };
-    const closeModal = (trigger) => {
-      modal.setAttribute("hidden", "");
-      document.body.style.overflow = "";
-      if (trigger) trigger.focus();
-    };
-    let lastTrigger = null;
-    signupBtns.forEach((btn) => {
-      btn.addEventListener("click", () => { lastTrigger = btn; openModal(); });
-    });
-    modalCloseBtn && modalCloseBtn.addEventListener("click", () => closeModal(lastTrigger));
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(lastTrigger); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal(lastTrigger); });
-  }
-
   /* ---- FAQ: accordion (one open at a time) ---- */
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
