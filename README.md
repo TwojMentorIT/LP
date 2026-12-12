@@ -7,7 +7,7 @@ Ten plik jest dokumentacją dla ludzi i agentów AI. Przeczytaj sekcję 1 przed 
 ## 1. Zasady obowiązkowe
 
 1. **Dokumentacja (WHO / WHY / WHAT).** Każda zmiana w repozytorium wymaga wpisu w sekcji 10 (dziennik zmian) w tym samym commicie. Jeśli zmieniły się zasady, struktura lub proces, zaktualizuj też odpowiednie sekcje tego pliku. Zmiana bez wpisu jest niekompletna.
-2. **Zero trailing slashy.** Podstrony to płaskie pliki `nazwa.html`, adres to `/nazwa`. Nie twórz katalogów z `index.html` (poza plikiem głównym `index.html`). Szczegóły: sekcja 4.
+2. **Zero trailing slashy.** Podstrony to płaskie pliki `nazwa.html`, adres to `/nazwa`. Nie twórz stron w katalogach; w katalogu może leżeć tylko strona przekierowująca ze starego adresu. Szczegóły: sekcja 4.
 3. **Linki wewnętrzne** są zawsze root-absolute i bez slasha końcowego: `/faq`, `/assets/img/logo.webp`. Wyjątek: strona główna `/`. Nie używaj ścieżek względnych (`../`).
 4. **Tylko proste znaki ASCII w interpunkcji** (sekcja 6). Zakazane są m.in. długie myślniki i typograficzne cudzysłowy, które zdradzają tekst wygenerowany przez AI.
 5. **Canonical** każdej strony to `https://twojmentor.it/<slug>` (bez slasha, bez `www`, nigdy adres z domeny GitHub).
@@ -21,7 +21,7 @@ Ten plik jest dokumentacją dla ludzi i agentów AI. Przeczytaj sekcję 1 przed 
 
 ## 2. Opis repozytorium
 
-Serwis działa: strona przedstawia ofertę dla uczniów i mentorów i prowadzi do aplikacji (https://app.twojmentor.it), w której zakłada się konto, loguje i wyszukuje mentorów. Aplikacja nie jest częścią tego repozytorium. Okno zapisu na listę oczekujących (MailerLite) zostało z czasów przed startem: jest jeszcze w kodzie stron, ale żaden przycisk go nie otwiera, a `blog.html` i artykuły bloga go nie mają.
+Serwis działa: strona przedstawia ofertę dla uczniów i mentorów i prowadzi do aplikacji (https://app.twojmentor.it), w której zakłada się konto, loguje i wyszukuje mentorów. Aplikacja nie jest częścią tego repozytorium.
 
 Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależności). Język serwisu: polski (`lang="pl"`).
 
@@ -36,13 +36,14 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   polityka-prywatnosci.html     polityka prywatności (/polityka-prywatnosci)
   mapa-strony.html              mapa strony w HTML (/mapa-strony)
   404.html                      strona błędu + przekierowanie /x/ na /x
+  faq/, regulamin/, polityka-prywatnosci/, zostan-mentorem/, blog/   tylko strony przekierowujące ze starych adresów (sekcja 4)
   robots.txt                    zasady dla robotów (SEO i AI)
   sitemap.xml                   mapa strony XML
   llms.txt                      opis serwisu dla modeli językowych (AI)
   CNAME                         domena własna (twojmentor.it), NIE usuwaj
   .nojekyll                     wyłącza Jekyll na GitHub Pages, NIE usuwaj
   assets/css/style.css          wspólne style
-  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji, karta jak w aplikacji, bez stawki), strzałki karuzeli artykułów na stronie głównej (te same co u mentorów, ukryte, gdy wszystkie karty mieszczą się na ekranie), karuzela kategorii z ikonami (kopia `techCategories` z aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), modal zapisu, akordeon FAQ
+  assets/js/main.js             menu mobilne, animacje reveal, karuzela mentorów (dane z API aplikacji, karta jak w aplikacji, bez stawki), strzałki karuzeli artykułów na stronie głównej (te same co u mentorów, ukryte, gdy wszystkie karty mieszczą się na ekranie), karuzela kategorii z ikonami (kopia `techCategories` z aplikacji), wyszukiwarka w hero (kopia listy technologii z aplikacji, aktualizowana ręcznie), akordeon FAQ
   assets/img/                   grafiki (webp/png/svg), og-znajdz-mentora.jpg (podgląd linków), og-image.jpg (stara grafika OG, nieużywana)
   assets/img/blog/              zdjęcia artykułów: okładka 1600 px i miniatura karty 800 px (sekcja 5a)
   assets/img/tech/              ikony technologii skopiowane z aplikacji (pigułki w kartach mentorów)
@@ -52,9 +53,9 @@ Technologia: statyczny HTML, jeden plik CSS, jeden plik JS (vanilla, bez zależn
   README.md, CLAUDE.md, AGENTS.md   dokumentacja i wskazówki dla agentów
 ```
 
-Elementy wspólne (nagłówek z linkiem "Blog" i przyciskiem "Blog" na telefon, stopka, modal zapisu MailerLite) są skopiowane do każdej strony HTML. Zmiana w jednym z nich wymaga zmiany we wszystkich stronach (`index.html`, `zostan-mentorem.html`, `faq.html`, `blog.html`, `regulamin.html`, `polityka-prywatnosci.html`, `licencje.html`, `mapa-strony.html`, `404.html`, każdy artykuł `blog-*.html` i `scripts/szablon-artykulu-bloga.html`). Blog i artykuły nie mają modala MailerLite.
+Elementy wspólne (nagłówek z linkiem "Blog" i przyciskiem "Blog" na telefon, stopka) są skopiowane do każdej strony HTML. Zmiana w jednym z nich wymaga zmiany we wszystkich stronach (`index.html`, `zostan-mentorem.html`, `faq.html`, `blog.html`, `regulamin.html`, `polityka-prywatnosci.html`, `licencje.html`, `mapa-strony.html`, `404.html`, każdy artykuł `blog-*.html` i `scripts/szablon-artykulu-bloga.html`).
 
-`404.html` ma pełny układ LP (nagłówek, stopka, modal, styl hero z gradientem i przyciski z `style.css`), a dodatkowo: skrypt przekierowujący `/x/` na `/x` na samym początku `<head>`, `<meta name="robots" content="noindex">` i brak canonical. Strona jest serwowana pod dowolnym nieistniejącym adresem, dlatego używa wyłącznie linków root-absolute.
+`404.html` ma pełny układ LP (nagłówek, stopka, styl hero z gradientem i przyciski z `style.css`), a dodatkowo: skrypt przekierowujący `/x/` na `/x` na samym początku `<head>`, `<meta name="robots" content="noindex">` i brak canonical. Strona jest serwowana pod dowolnym nieistniejącym adresem, dlatego używa wyłącznie linków root-absolute.
 
 ## 3. Deployment na produkcję
 
@@ -63,7 +64,7 @@ Elementy wspólne (nagłówek z linkiem "Blog" i przyciskiem "Blog" na telefon, 
 - **`git push origin main` = wdrożenie na produkcję** (zwykle w 1-2 minuty). Nie ma środowiska stagingowego.
 - Proces zmiany:
   1. edytuj pliki,
-  2. `node scripts/serve.js` i sprawdź w przeglądarce http://localhost:8080 (routing jak na GitHub Pages: `/faq` działa, `/faq/` daje 404 i przekierowanie),
+  2. `node scripts/serve.js` i sprawdź w przeglądarce http://localhost:8080 (routing jak na GitHub Pages: `/faq` działa, `/faq/` przekierowuje na `/faq`),
   3. `node scripts/check.js` musi zwrócić `OK`,
   4. uzupełnij dziennik zmian (sekcja 10),
   5. commit (komunikat opisowy) i push do `main`,
@@ -75,14 +76,16 @@ Elementy wspólne (nagłówek z linkiem "Blog" i przyciskiem "Blog" na telefon, 
 
 Adresy podstron nie mają slasha na końcu (`/faq`, nie `/faq/`).
 
-Dlaczego pliki płaskie: GitHub Pages dla katalogu `faq/index.html` wymusza przekierowanie `301 /faq -> /faq/`, więc dopóki podstrona jest katalogiem, adres bez slasha nie istnieje. Plik `faq.html` jest serwowany pod `/faq` bez rozszerzenia i bez przekierowania.
+Dlaczego pliki płaskie: gdy istnieje tylko katalog `faq/index.html`, GitHub Pages wymusza przekierowanie `301 /faq -> /faq/`. Plik `faq.html` jest serwowany pod `/faq` bez rozszerzenia i bez przekierowania, także wtedy, gdy obok leży katalog `faq/` (sprawdzone 2026-12-12 na serwisach GitHub Pages, które mają oba, np. https://networkx.org/documentation/networkx-1.4/tutorial i ten sam adres ze slashem).
 
-Przekierowanie starych adresów `/x/` na `/x`: robi to `404.html` (skrypt na początku `<head>`, zachowuje query string i hash). Ograniczenie: GitHub Pages zwraca dla `/x/` kod HTTP 404, a przekierowanie następuje w przeglądarce (nie jest to prawdziwy `301`). Prawdziwe `301` wymagałoby reguły na serwerze pośredniczącym (np. Cloudflare Redirect Rules przed GitHub Pages), której obecnie nie ma.
+Stare adresy, które są w wyszukiwarkach (`/faq/`, `/regulamin/`, `/polityka-prywatnosci/`, `/zostan-mentorem/`, `/blog/` i artykuł ze starej strony `/blog/zarobki-w-it-ktory-specjalista-zarabia-najwiecej`), mają strony przekierowujące w katalogach: kod HTTP 200, canonical na nowy adres, skrypt (zachowuje query string i hash) i `meta refresh` dla robotów bez skryptów. Nie mają tagu Google, bo od razu prowadzą do strony, która go ma. Katalog z `index.html` musi mieć obok płaski plik o tej samej nazwie, inaczej przekierowanie się zapętli (pilnuje tego `scripts/check.js`). Artykuł o zarobkach prowadzi do listy artykułów, bo nie ma dziś odpowiednika; po napisaniu nowego trzeba zmienić cel.
+
+Pozostałe adresy `/x/` na `/x` przekierowuje `404.html` (skrypt na początku `<head>`), ale z kodem HTTP 404, więc roboty widzą błąd. Prawdziwe `301` wymagałoby reguły na serwerze pośredniczącym (np. Cloudflare Redirect Rules przed GitHub Pages), której obecnie nie ma.
 
 Reguły:
-- nowa podstrona = plik `nazwa.html` w katalogu głównym, nigdy `nazwa/index.html`,
+- nowa podstrona = plik `nazwa.html` w katalogu głównym, nigdy sam `nazwa/index.html`,
 - linki, canonical, sitemap i `llms.txt` używają adresów bez slasha (poza `/`),
-- skrypt `scripts/check.js` zgłasza błąd, jeśli w katalogu głównym pojawi się folder z `index.html`.
+- skrypt `scripts/check.js` zgłasza błąd, jeśli w katalogu pojawi się strona, która nie jest poprawnym przekierowaniem.
 
 ## 5. Checklista: nowa podstrona
 
@@ -95,7 +98,7 @@ Reguły:
 
 ## 5a. Checklista: nowy artykuł na blogu
 
-1. Skopiuj `scripts/szablon-artykulu-bloga.html` do katalogu głównego jako `blog-<slug>.html` (adres `/blog-<slug>`, slug małymi literami bez polskich znaków, słowa oddzielone `-`). Podkatalog `/blog/...` jest niemożliwy (sekcja 4).
+1. Skopiuj `scripts/szablon-artykulu-bloga.html` do katalogu głównego jako `blog-<slug>.html` (adres `/blog-<slug>`, slug małymi literami bez polskich znaków, słowa oddzielone `-`). W katalogu `blog/` leżą tylko przekierowania ze starych adresów (sekcja 4).
 2. Uzupełnij wszystkie miejsca w nawiasach kwadratowych: `<title>`, `meta description`, canonical `https://twojmentor.it/blog-<slug>`, tytuł (`<h1>`), autora, datę (`datetime` w formacie RRRR-MM-DD), czas czytania i treść. Usuń komentarz na górze pliku i `<meta name="robots" content="noindex">`.
 3. Okładka nad tytułem: wzór daje gradient (`.article-cover`), taki jak na profilu mentora i w kanale w aplikacji bez własnego zdjęcia. Zdjęcie zamiast gradientu: zmniejsz je do 1600 px szerokości (JPG, do ok. 200 KB) i do 800 px dla karty, zapisz w `assets/img/blog/` i zamień div na blok `.article-cover.article-cover-photo` > `.cover-art` > `<img>` (+ opcjonalnie `svg.cover-path` z przerywaną linią, `viewBox` = wymiary zdjęcia); wzór: `blog-czym-jest-mentoring.html`. Kadr 16:9, na telefonie 3:2. Na karcie w `blog.html` dodaj nad `.blog-card-body` `<img class="blog-card-img" src="/assets/img/blog/<slug>-karta.jpg" alt="" width="..." height="..." loading="lazy" />`.
 4. W `blog.html` dodaj kartę na górze listy (najnowsze pierwsze). Przy pierwszym artykule zastąp blok `.blog-empty` siatką `<div class="blog-grid">`. Wzór karty:
@@ -127,7 +130,7 @@ Proste znaki ASCII w interpunkcji. Zamiast:
 | strzałki (np. U+2192), punktory typograficzne, znaczniki wyboru | `->`, `-` lub zwykły tekst |
 | emoji w treści | brak (użyj grafiki SVG) |
 
-Dozwolone: polskie litery (ąćęłńóśźż), znak paragrafu `§` w dokumentach prawnych, encja `&times;` (przycisk zamknięcia modala) oraz dwa istniejące dekoracyjne glify UI: `★` (ocena mentora) i emoji prezentu przy "Pierwsza sesja darmowa". Nie dodawaj nowych. Encje typu `&mdash;`, `&hellip;`, `&ldquo;` są również zakazane.
+Dozwolone: polskie litery (ąćęłńóśźż), znak paragrafu `§` w dokumentach prawnych, encja `&times;` (przycisk zamknięcia okna wyszukiwarki) oraz dwa istniejące dekoracyjne glify UI: `★` (ocena mentora) i emoji prezentu przy "Pierwsza sesja darmowa". Nie dodawaj nowych. Encje typu `&mdash;`, `&hellip;`, `&ldquo;` są również zakazane.
 
 Tekst wklejany z Google Docs, edytorów lub od modeli AI trzeba znormalizować do ASCII przed wklejeniem. `scripts/check.js` zgłasza każdy zakazany znak w plikach `html`, `css`, `js`, `txt`, `xml` i `md`.
 
@@ -156,7 +159,7 @@ Tag `gtag.js` z identyfikatorem `G-GP38ZVC1XN` jest wklejony w `<head>` każdej 
 
 1. **Google Analytics a polityka prywatności.** Polityka (sekcja Cookies) mówi, że serwis nie używa opcjonalnych cookies analitycznych wymagających zgody. Tag GA4 jest z tym sprzeczny i zwykle wymaga zgody użytkownika (banner cookies / Consent Mode). Wymaga aktualizacji polityki albo wdrożenia mechanizmu zgody.
 2. **Płatności (rozwiązane 2026-09-20).** Regulamin (§3) stwierdza, że serwis nie obsługuje płatności, dlatego z LP usunięto wszystkie treści o płatnościach, rozliczeniach, skarbonce, zwrotach i programie poleceń (prowizja od transakcji). Nie dodawaj takich treści na LP, dopóki regulamin tego nie zmieni. Jedyny wyjątek: FAQ mentora "Jak wygląda proces płatności?" z odpowiedzią o rozliczeniu poza platformą.
-3. `/x/` zwraca HTTP 404 z przekierowaniem po stronie przeglądarki, nie prawdziwe `301` (sekcja 4).
+3. Przekierowania ze starych adresów działają w przeglądarce, nie jako prawdziwe `301` (sekcja 4).
 4. Dekoracyjne glify `★` i emoji prezentu (sekcja 6) można w przyszłości zastąpić grafiką SVG.
 
 ## 10. Dziennik zmian (WHO / WHY / WHAT)
@@ -169,6 +172,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
   - **WHAT:** co dokładnie zmieniono (pliki, zachowanie, skutki, sposób weryfikacji).
 
 Wpisy:
+
+- **2026-12-12 (koniec tekstów sprzed startu, przekierowania ze starych adresów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** agenci AI i wyszukiwarki czytali na stronie "wersja Alfa", "Start niebawem" i "Gdy wystartujemy", choć serwis działa, a adresy ze starej strony, które nadal są w wynikach wyszukiwania, zwracały robotom błąd 404.
+  - **WHAT:** z `index.html` usunięto dopisek "(wersja Alfa aplikacji)" pod nagłówkiem, a ze `style.css` jego styl `.hero-version`; w opisach do udostępniania `zostan-mentorem.html` usunięto zdanie "Dołącz do testów alfa."; ze wszystkich stron usunięto okno zapisu na listę oczekujących (MailerLite i reCAPTCHA), którego żaden przycisk nie otwierał, razem z jego kodem w `main.js` i `style.css`. Treść regulaminu i polityki prywatności bez zmian. Nowe strony przekierowujące dla `/faq/`, `/regulamin/`, `/polityka-prywatnosci/`, `/zostan-mentorem/`, `/blog/` i starego artykułu o zarobkach (prowadzi do `/blog`). `scripts/serve.js` podaje teraz `x.html` przed katalogiem `x/`, jak GitHub Pages, a `scripts/check.js` sprawdza przekierowania. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny stron i przekierowań.
 
 - **2026-12-12 (artykuł "Które zawody w IT mogą być odporne na AI?")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.

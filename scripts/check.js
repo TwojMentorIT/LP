@@ -77,8 +77,17 @@ for (const l of locs) {
 if (!read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt", "missing Sitemap line");
 if (!exists("llms.txt")) fail("llms.txt", "missing");
 if (!exists("404.html")) fail("404.html", "missing (needed for /path/ -> /path redirect)");
-for (const d of fs.readdirSync(ROOT, { withFileTypes: true })) {
-  if (d.isDirectory() && exists(path.posix.join(d.name, "index.html"))) fail(d.name, "directory with index.html forces a trailing slash on GitHub Pages; use " + d.name + ".html");
+// Pages live in the root. An .html file in a folder is only a redirect from an old address (README section 4): it needs
+// one canonical, script and refresh target that is a real page, and folder/index.html needs folder.html beside it,
+// because without that file GitHub Pages sends /folder to /folder/ and the redirect loops.
+for (const f of textFiles.filter((x) => x.includes("/") && x.endsWith(".html") && !x.startsWith("scripts/"))) {
+  const t = read(f);
+  const to = (t.match(/<meta http-equiv="refresh" content="0; url=([^"]+)"/) || [])[1];
+  if (!to) { fail(f, "page in a folder; use a flat name.html in the root (only redirect pages live in folders)"); continue; }
+  if (!/^\/[^/]+$/.test(to) || !exists(to.slice(1) + ".html")) fail(f, `redirect to a missing page "${to}"`);
+  if (!t.includes(`<link rel="canonical" href="${SITE + to}"`)) fail(f, "canonical differs from the redirect target " + to);
+  if (!t.includes(`location.replace("${to}" + location.search + location.hash)`)) fail(f, "script differs from the redirect target " + to);
+  if (f.endsWith("/index.html") && !exists(f.slice(0, -"/index.html".length) + ".html")) fail(f, "needs the flat page beside the folder, or the redirect loops");
 }
 
 if (errors.length) { console.error(errors.map((e) => "FAIL " + e).join("\n")); process.exit(1); }
