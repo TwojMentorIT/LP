@@ -374,8 +374,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-path-dot{fill:#7337ff}
 .cover-doodle{fill:none;stroke:#7337ff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
 .cover-path-card .cover-doodle{stroke-width:20}
-.cover-path-light{filter:drop-shadow(0 0 6px rgba(115,55,255,.9))}
-.cover-path-light .cover-doodle{stroke:#fff}
+.cover-path-dark{filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 7px rgba(255,255,255,.7))}
+.cover-path-dark .cover-doodle{stroke:#8b54ff}
 .cover-tint::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(115,55,255,.55),rgba(40,19,89,0) 60%);pointer-events:none}
 .cover-art-center{top:50%;transform:translateY(-50%)}
 .blog-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--purple-soft)}
