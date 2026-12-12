@@ -170,6 +170,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-12 (artykuł "Które zawody w IT mogą być odporne na AI?")**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** Bartek chciał artykuł o zawodach IT odpornych na AI, oparty na badaniach i, gdzie się da, na e-booku dla mentorów.
+  - **WHAT:** nowa strona `blog-zawody-it-odporne-na-ai.html` (`/blog-zawody-it-odporne-na-ai`): czym jest podatność zawodu na AI (NASK i ILO), wykres prognoz zatrudnienia 2025-2035 (BLS, dane z USA, z zaznaczeniem tego w tekście; `.chart-zero`, słupki w prawo i w lewo od zera, wartości wpisane przy każdym), pięć kierunków z dobrymi perspektywami, zadania najłatwiejsze do zautomatyzowania, sytuacja juniorów razem z badaniami, które osłabiają ten wniosek, rady i lista źródeł z linkami. Z e-booka tylko wątek obaw juniorów przed AI i mapy nauki roadmap.sh, bo więcej o AI w nim nie ma. Lista pięciu kierunków i rady to wnioski z tych danych, nie cytat z jednego badania. Okładka i karta to gradient ze wzoru (brak zdjęcia), klasa `.blog-card-media-gradient` przywrócona. Karta na górze `blog.html` i pierwsza w karuzeli w `index.html`, wpisy w `sitemap.xml`, `mapa-strony.html` i `llms.txt`. Weryfikacja: `node scripts/check.js` (OK), podgląd na komputerze i telefonie.
+
 - **2026-12-07 (artykuł "Pierwsza sesja mentoringowa IT: jak się przygotować i o co zapytać?")**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** trzeci artykuł na blogu, wybrany przez Bartka z propozycji opartych na e-booku dla mentorów (rozdziały 3 i 4); pomaga uczniowi wykorzystać pierwszą sesję, w tym darmową.

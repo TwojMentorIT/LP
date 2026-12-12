@@ -377,6 +377,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .cover-tint::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(115,55,255,.55),rgba(40,19,89,0) 60%);pointer-events:none}
 .cover-art-center{top:50%;transform:translateY(-50%)}
 .blog-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--purple-soft)}
+.blog-card-media-gradient{background:linear-gradient(to bottom right,#7337ff,#281359)}
 .cover-path-card .cover-path-line{stroke-width:22;stroke-dasharray:33 55}
 .cover-path-card .cover-path-dot{r:28px}
 
@@ -407,7 +408,18 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .chart-bar{display:block;height:100%;background:var(--purple);border-radius:12px}
 .chart-bar-soft{background:#b9a2f5}
 .chart-value{font-size:15px;font-weight:700;color:var(--purple);text-align:right}
-@media (max-width:680px){.chart{padding:20px}.chart-row{grid-template-columns:1fr 44px;gap:6px 12px}.chart-label{grid-column:1/-1}}
+.chart-zero{gap:10px}
+.chart-zero .chart-row{grid-template-columns:210px 1fr 48px}
+.chart-track-zero{position:relative;display:block;height:16px;border-radius:0;background:none;overflow:visible}
+.chart-track-zero::before{content:"";position:absolute;left:16.67%;top:-5px;bottom:-5px;border-left:1px solid #b9b3cc}
+.chart-track-zero .chart-bar{position:absolute;top:0}
+.chart-bar-plus{border-radius:0 4px 4px 0}
+.chart-bar-avg{background:#8a84a0;border-radius:0 4px 4px 0}
+.chart-bar-minus{background:#c2410c;border-radius:4px 0 0 4px}
+.chart-zero .chart-value{color:var(--ink)}
+.article-body .article-sources{font-size:14px;line-height:1.6}
+.article-sources a{overflow-wrap:anywhere}
+@media (max-width:680px){.chart{padding:20px}.chart-row,.chart-zero .chart-row{grid-template-columns:1fr 44px;gap:6px 12px}.chart-label{grid-column:1/-1}}
 /* "Dopasuj mentora" promo: the same gradient as the article cover. */
 .match-promo{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;margin:36px 0;padding:32px;border-radius:var(--radius-lg);background:linear-gradient(to bottom right,#7337ff,#281359);color:#fff}
 .match-promo-eyebrow{font-size:13px;font-weight:700;color:#d9c2ff}

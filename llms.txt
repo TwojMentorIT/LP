@@ -10,6 +10,7 @@ Język serwisu: polski. Adres: https://twojmentor.it. Kontakt: devs@twojmentor.i
 - [Zostań Mentorem](https://twojmentor.it/zostan-mentorem): informacje dla osób, które chcą prowadzić sesje mentoringowe i dzielić się doświadczeniem w IT.
 - [FAQ](https://twojmentor.it/faq): odpowiedzi na najczęstsze pytania uczniów i mentorów.
 - [Blog](https://twojmentor.it/blog): artykuły o nauce IT, pracy z mentorem i rozwoju kariery.
+- [Które zawody w IT mogą być odporne na AI?](https://twojmentor.it/blog-zawody-it-odporne-na-ai): podatność zawodów IT na AI według NASK i ILO, prognozy zatrudnienia BLS na lata 2025-2035, sytuacja juniorów i jak budować karierę odporną na AI.
 - [Pierwsza sesja mentoringowa IT: jak się przygotować i o co zapytać?](https://twojmentor.it/blog-pierwsza-sesja-z-mentorem): jak przygotować się do pierwszej sesji z mentorem, jak może wyglądać spotkanie, pytania do mentora i co ustalić na koniec.
 - [Cechy dobrego mentora w IT: po czym go poznać?](https://twojmentor.it/blog-cechy-dobrego-mentora): osiem cech dobrego mentora, jak sprawdzić mentora przed pierwszą sesją, sygnały ostrzegawcze i rola ucznia.
 - [Jak mentoring w IT pomaga juniorom na rynku pracy?](https://twojmentor.it/blog-czym-jest-mentoring): rynek pracy w IT w 2025 roku w liczbach (także dla juniorów), definicja mentoringu, czym różni się od kursu i coachingu.
