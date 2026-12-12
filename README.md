@@ -173,6 +173,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-12 (LinkedIn i Instagram w stopce)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** odwiedzający nie mieli na stronie żadnej drogi do profili TwójMentor.IT w social mediach; miejsce na nie w stopce było ukryte, bo linki nie prowadziły donikąd.
+  - **WHAT:** w stopce każdej strony i w `scripts/szablon-artykulu-bloga.html` wróciła kolumna "Social media" z ikonami LinkedIn i Instagram (style `.socials` już były w `style.css`). Linki otwierają się w nowej karcie. Z adresu LinkedIn usunięto `?viewAsMember=true`, bo to parametr podglądu dla administratora strony. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny stopki na komputerze i telefonie.
+
 - **2026-12-12 (koniec tekstów sprzed startu, przekierowania ze starych adresów)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** agenci AI i wyszukiwarki czytali na stronie "wersja Alfa", "Start niebawem" i "Gdy wystartujemy", choć serwis działa, a adresy ze starej strony, które nadal są w wynikach wyszukiwania, zwracały robotom błąd 404.
