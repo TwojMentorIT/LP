@@ -173,6 +173,11 @@ Zasada: **każda** zmiana w repozytorium dodaje wpis na górze tej listy, w tym 
 
 Wpisy:
 
+- **2026-12-12 (niebieski link "Artykuły" na stronie dla mentorów)**
+  - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
+  - **WHY:** na `/zostan-mentorem` cały nagłówek jest niebieski, a link "Artykuły" na komputerze został fioletowy, jak na stronie dla uczniów.
+  - **WHAT:** w `zostan-mentorem.html` link `.nav-link` w nagłówku `.site-header--mentor` ma kolor `--brand-blue`. Na telefonie przycisk "Artykuły" był już niebieski. Pozostałe strony bez zmian. Weryfikacja: `node scripts/check.js` (OK), podgląd lokalny na komputerze i telefonie.
+
 - **2026-12-12 (LinkedIn i Instagram w stopce)**
   - **WHO:** Claude Code (Claude Opus 5.5) na polecenie Bartka.
   - **WHY:** odwiedzający nie mieli na stronie żadnej drogi do profili TwójMentor.IT w social mediach; miejsce na nie w stopce było ukryte, bo linki nie prowadziły donikąd.
